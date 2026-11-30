@@ -6,6 +6,8 @@ The map fills the window with a basic legend in the bottom left. Source timestam
 
 The darker, muted palette uses teal for Ansarallah, brick red for YNA, purple for STC, ochre for Southern forces, blue for NSF / Giants Brigades, brown for the KSA fortified post and grey for unclassified areas. Colours and fill opacity (0.82) are configured in `lib/control-config.js`; the legend and map use this same configuration.
 
+A solid black Yemen background uses the [Mapbox Countries v1](https://docs.mapbox.com/data/tilesets/reference/mapbox-countries-v1/) vector tileset, `mapbox.country-boundaries-v1`, filtered to `iso_3166_1 = YE` in the `country_boundaries` layer. It follows Mapbox's `disputed = false` and `worldview = all/US` filtering guidance. This country fill sits beneath the territorial-control polygons and the basemap labels; it is not a control category. Its settings are in `config.js` under `countryFill`.
+
 ## Run locally
 
 Requires Node.js 22 or later.

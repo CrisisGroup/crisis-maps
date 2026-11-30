@@ -129,6 +129,17 @@ function initMap() {
     map.on('load', () => {
       $('map-error').hidden = true;
       const before = map.getStyle().layers.find(layer => layer.type === 'symbol' && layer.layout?.['text-field'])?.id;
+      map.addSource('country-boundaries', { type: 'vector', url: MAP_CONFIG.countryFill.tileset });
+      map.addLayer({
+        id: 'yemen-country-fill', type: 'fill', source: 'country-boundaries',
+        'source-layer': MAP_CONFIG.countryFill.sourceLayer,
+        filter: ['all',
+          ['==', ['get', 'iso_3166_1'], MAP_CONFIG.countryFill.isoCode],
+          ['==', ['get', 'disputed'], 'false'],
+          ['any', ['==', ['get', 'worldview'], 'all'], ['in', MAP_CONFIG.countryFill.worldview, ['get', 'worldview']]],
+        ],
+        paint: { 'fill-color': MAP_CONFIG.countryFill.color, 'fill-opacity': 1, 'fill-outline-color': 'rgba(0, 0, 0, 0)' },
+      }, before);
       map.addSource('yemen-areas', { type: 'geojson', data: mapData(data), tolerance: 0 });
       map.addLayer({ id: 'control-fill', type: 'fill', source: 'yemen-areas', paint: { 'fill-color': ['get', 'control_color'], 'fill-opacity': CONTROL_PRESENTATION.fillOpacity, 'fill-outline-color': 'rgba(0, 0, 0, 0)' } }, before);
       map.addLayer({ id: 'control-selected', type: 'line', source: 'yemen-areas', paint: { 'line-color': '#152d38', 'line-width': 2.7, 'line-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 1, 0] } }, before);

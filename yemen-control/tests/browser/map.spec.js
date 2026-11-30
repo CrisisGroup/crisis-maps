@@ -45,6 +45,7 @@ test('real Mapbox render, shared legend, original baseline, labels and cooperati
   expect(keyBox.x).toBeLessThan(30);
   expect(viewport.height - keyBox.y - keyBox.height).toBeLessThan(50);
   await expect(page.locator('#map-error')).toBeHidden();
+  await page.waitForFunction(() => window.__testMap.isSourceLoaded('country-boundaries'));
   const state = await page.evaluate(() => {
     const map = window.__testMap;
     const layers = map.getStyle().layers;
@@ -53,9 +54,15 @@ test('real Mapbox render, shared legend, original baseline, labels and cooperati
       tolerance: map.getSource('yemen-areas').tolerance,
       labelsAbove: layers.some((layer, i) => i > layers.findIndex(l => l.id === 'control-fill') && layer.type === 'symbol' && layer.layout?.['text-field']),
       cooperative: map.getCooperativeGestures(),
+      countryColor: map.getPaintProperty('yemen-country-fill', 'fill-color'),
+      countryOpacity: map.getPaintProperty('yemen-country-fill', 'fill-opacity'),
+      countryBelowControl: layers.findIndex(layer => layer.id === 'yemen-country-fill') < layers.findIndex(layer => layer.id === 'control-fill'),
+      renderedCountries: [...new Set(map.queryRenderedFeatures({ layers: ['yemen-country-fill'] }).map(feature => feature.properties.iso_3166_1))],
     };
   });
   expect(state.opacity).toBe(CONTROL_PRESENTATION.fillOpacity); expect(state.labelsAbove).toBe(true); expect(state.cooperative).toBe(true);
+  expect(state.countryColor).toBe('#000000'); expect(state.countryOpacity).toBe(1);
+  expect(state.countryBelowControl).toBe(true); expect(state.renderedCountries).toEqual(['YE']);
   const zoom = await page.evaluate(() => window.__testMap.getZoom());
   await page.locator('canvas').hover(); await page.mouse.wheel(0, -300); await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(zoom, 4);
