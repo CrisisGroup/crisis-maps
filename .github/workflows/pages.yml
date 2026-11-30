@@ -15,19 +15,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -64,12 +61,23 @@ jobs:
           git archive HEAD | tar -x -C _site
           rm -rf _site/yemen-control
           cp -R yemen-control/dist _site/yemen-control
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - name: Upload static maps
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
