@@ -142,6 +142,7 @@ function initMap() {
       }, before);
       map.addSource('yemen-areas', { type: 'geojson', data: mapData(data), tolerance: 0 });
       map.addLayer({ id: 'control-fill', type: 'fill', source: 'yemen-areas', paint: { 'fill-color': ['get', 'control_color'], 'fill-opacity': CONTROL_PRESENTATION.fillOpacity, 'fill-outline-color': 'rgba(0, 0, 0, 0)' } }, before);
+      map.addLayer({ id: 'control-outline', type: 'line', source: 'yemen-areas', paint: { 'line-color': ['get', 'control_color'], 'line-width': 1, 'line-opacity': 1 } }, before);
       map.addLayer({ id: 'control-selected', type: 'line', source: 'yemen-areas', paint: { 'line-color': '#152d38', 'line-width': 2.7, 'line-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 1, 0] } }, before);
       loaded = true; $('reset').disabled = false; fitDataset(); renderMetadata();
       // Render the supplied snapshot first, then read the latest publication.

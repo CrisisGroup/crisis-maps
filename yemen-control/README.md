@@ -2,7 +2,7 @@
 
 Static Mapbox GL JS demo within the existing `CrisisGroup/crisis-maps` repository, using the surrounding projects' plain HTML/CSS/JavaScript conventions. It is published by the parent repository's Pages workflow at `/crisis-maps/yemen-control/`.
 
-The map fills the window with a basic legend in the bottom left. Source timestamps, refresh status, attribution and classification diagnostics are available under the legend's collapsed **Source & data** disclosure. Click an area for its original name and derived control group; selection is shown by a highlight. Polygon fills have no routine outlines.
+The map fills the window with a basic legend in the bottom left. Source timestamps, refresh status, attribution and classification diagnostics are available under the legend's collapsed **Source & data** disclosure. Click an area for its original name and derived control group; selection is shown by a highlight. Polygons have 1px outlines at full opacity, matching each feature's control colour.
 
 The darker, muted palette uses teal for Ansarallah, brick red for YNA, purple for STC, ochre for Southern forces, blue for NSF / Giants Brigades, brown for the KSA fortified post and grey for unclassified areas. Colours and fill opacity (0.82) are configured in `lib/control-config.js`; the legend and map use this same configuration.
 
