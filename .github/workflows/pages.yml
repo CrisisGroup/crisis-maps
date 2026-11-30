@@ -1,9 +1,11 @@
-name: Deploy maps to GitHub Pages
+name: Refresh Yemen source and deploy maps to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
@@ -17,6 +19,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pages: write
       id-token: write
     environment:
@@ -25,12 +28,48 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: yemen-control/package-lock.json
+      - name: Install Yemen data tools
+        run: npm ci
+        working-directory: yemen-control
+      - name: Validate Yemen data pipeline
+        run: npm test
+        working-directory: yemen-control
+      - name: Refresh Yemen source (15-minute successful-result cache)
+        run: npm run refresh
+        working-directory: yemen-control
+      - name: Persist Yemen data and refresh status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add yemen-control/data
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Yemen source snapshot and metadata"
+            git push origin HEAD:main
+          fi
+      - name: Build Yemen demo
+        run: npm run build
+        working-directory: yemen-control
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ vars.MAPBOX_PUBLIC_TOKEN }}
+          REFRESH_JOB_CONFIGURED: 'true'
+      - name: Prepare static maps
+        run: |
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/yemen-control
+          cp -R yemen-control/dist _site/yemen-control
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static maps
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

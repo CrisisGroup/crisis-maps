@@ -1,0 +1,23 @@
+/**
+ * The single editorial configuration for classification AND legend colours.
+ * Rules are case-sensitive and evaluate the ORIGINAL properties.name verbatim.
+ * Order matters: specific NSF / Giants Brigades wording precedes broad YNA.
+ * These are provisional presentation categories derived from source wording.
+ * They do not establish alliances, expand acronyms, or verify territorial control.
+ * Unknowns (including AA Zuqar Island and Hanish Islands) must stay visible.
+ */
+export const CONTROL_RULES = Object.freeze([
+  { group: 'Ansarallah', color: '#B34A48', matches: name => /^(Ansarallah-|Ansrallah-)/.test(name), description: 'Starts with Ansarallah- or Ansrallah-' },
+  { group: 'STC', color: '#7A5AA6', matches: name => name.startsWith('STC-'), description: 'Starts with STC-' },
+  { group: 'Southern forces', color: '#D49A32', matches: name => name.startsWith('Southern forces'), description: 'Starts with Southern forces, including labels mentioning STC' },
+  { group: 'NSF / Giants Brigades', color: '#218E91', matches: name => name === 'NSF and Giants Brigades Taiz' || name.startsWith('YNA (NSF)(Giants Brigade)-'), description: 'Exact NSF and Giants Brigades Taiz, or prefix YNA (NSF)(Giants Brigade)-' },
+  { group: 'YNA', color: '#397DB5', matches: name => /^(YNA-|YNA\*-)/.test(name), description: 'Starts with YNA- or YNA*-' },
+  { group: 'KSA fortified post', color: '#82674F', matches: name => name === 'KSA Fortified Post', description: 'Exact KSA Fortified Post' },
+]);
+export const UNCLASSIFIED = Object.freeze({ group: 'Unclassified', color: '#929AA3', description: 'No rule matched; needs editorial review' });
+export const CONTROL_CATEGORIES = Object.freeze([...CONTROL_RULES, UNCLASSIFIED]);
+export function classifyName(name) {
+  const match = typeof name === 'string' && CONTROL_RULES.find(rule => rule.matches(name));
+  const category = match || UNCLASSIFIED;
+  return { control_group: category.group, control_color: category.color, classification_status: match ? 'matched' : 'needs_review' };
+}

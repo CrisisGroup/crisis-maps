@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore source-reported territorial control in Yemen, reproduced from the Yemen War Google My Maps project. Not independently verified.">
+  <meta name="theme-color" content="#f7f9f9">
+  <title>Yemen | Source-reported territorial control</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://api.mapbox.com">
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="map-panel" class="map-panel" aria-label="Yemen source-reported territorial control">
+    <div id="map" role="region" aria-label="Interactive map of Yemen source-reported territorial control"></div>
+    <p id="map-status" role="status">Loading map…</p>
+
+    <section class="map-key" aria-labelledby="legend-title">
+      <h1 id="legend-title">Control categories</h1>
+      <ul id="legend" class="legend"></ul>
+      <details class="map-info">
+        <summary>Source &amp; data</summary>
+        <div class="info-content">
+          <p id="area-count" class="small">Loading…</p>
+          <p class="small">Presentation categories follow source wording, not an independently verified taxonomy.</p>
+          <h2>Source last checked</h2>
+          <p id="source-checked" class="checked-date">Not yet checked</p>
+          <p id="data-state" class="small">Loading the bundled snapshot…</p>
+          <button id="refresh" class="text-button" type="button" title="Read the latest published data files">Check published data</button>
+          <p id="refresh-result" class="small" role="status"></p>
+          <p class="small">Check time records retrieval, not when territorial control changed.</p>
+          <details id="diagnostics" class="diagnostics">
+            <summary id="review-count">Classification review</summary>
+            <p class="small">Unmatched source names remain visible in grey.</p>
+            <ul id="review-list"></ul>
+          </details>
+          <div class="source-note">
+            <p>Source: <a href="https://www.google.com/maps/d/viewer?mid=1NZygQ5FhCvHG3ZH6Ddk3lbzAwnJum8M" target="_blank" rel="noopener noreferrer">Yemen War on Google My Maps</a>, whose description credits <strong>@war_cube</strong>. Only “Yemen Areas” is shown.</p>
+            <p>Source-reported control has not been independently verified. This demo does not represent Crisis Group’s assessment.</p>
+            <p id="publication-note">Snapshot preview. Scheduled publication requires the GitHub Actions workflow to be enabled.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="map-tools">
+      <button id="reset" type="button" disabled>Reset view</button>
+      <span id="zoom-hint">Ctrl + scroll to zoom</span>
+    </div>
+    <div id="map-error" class="map-error" role="alert" hidden>
+      <h2>The map could not load</h2>
+      <p id="map-error-message"></p>
+      <button id="retry-map" type="button">Try again</button>
+    </div>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript to explore this map. Source: Yemen War on Google My Maps, credited to @war_cube. Source-reported control is not independently verified.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+test-results/
+playwright-report/
+*.tar.gz
+*.log
+source/source-check.kml
+.env*
+!.env.example
