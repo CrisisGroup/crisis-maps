@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { CONTROL_PRESENTATION } from '../../lib/control-config.js';
+import { MAP_CONFIG } from '../../config.js';
 const baseline = JSON.parse(readFileSync(new URL('../../data/bundled.geojson', import.meta.url), 'utf8'));
 
 test.beforeEach(async ({ page }) => {
@@ -68,6 +69,16 @@ test('real Mapbox render, shared legend, original baseline, labels and cooperati
   expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(zoom, 4);
   await page.keyboard.down('Control'); await page.mouse.wheel(0, -300); await page.waitForTimeout(700); await page.keyboard.up('Control');
   expect(await page.evaluate(() => window.__testMap.getZoom())).toBeGreaterThan(zoom);
+  const constrained = await page.evaluate(() => {
+    const map = window.__testMap;
+    map.jumpTo({ center: [-100, 60], zoom: 0 });
+    return { center: map.getCenter().toArray(), bounds: map.getBounds().toArray() };
+  });
+  expect(constrained.center[0]).toBeGreaterThanOrEqual(MAP_CONFIG.maxBounds[0][0]);
+  expect(constrained.center[0]).toBeLessThanOrEqual(MAP_CONFIG.maxBounds[1][0]);
+  expect(constrained.center[1]).toBeGreaterThanOrEqual(MAP_CONFIG.maxBounds[0][1]);
+  expect(constrained.center[1]).toBeLessThanOrEqual(MAP_CONFIG.maxBounds[1][1]);
+  expect(constrained.bounds[1][0] - constrained.bounds[0][0]).toBeLessThanOrEqual(MAP_CONFIG.maxBounds[1][0] - MAP_CONFIG.maxBounds[0][0] + 0.001);
   expect(errors).toEqual([]);
   await page.getByRole('button', { name: 'Reset view' }).click();
   await page.waitForFunction(() => !window.__testMap.isMoving());
@@ -139,6 +150,20 @@ test('mobile map, legend, selection and source note have no horizontal overflow'
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const map = await page.locator('#map-panel').boundingBox(); expect(map.height).toBeGreaterThanOrEqual(400); expect(map.width).toBe(390);
   expect(map.height).toBe(844);
+  const datasetFrame = await page.evaluate(() => {
+    const map = window.__testMap;
+    const frame = { west: Infinity, north: Infinity, east: -Infinity, south: -Infinity };
+    const visit = coordinates => {
+      if (Array.isArray(coordinates[0])) return coordinates.forEach(visit);
+      const point = map.project(coordinates.slice(0, 2));
+      frame.west = Math.min(frame.west, point.x); frame.east = Math.max(frame.east, point.x);
+      frame.north = Math.min(frame.north, point.y); frame.south = Math.max(frame.south, point.y);
+    };
+    map.getSource('yemen-areas')._data.features.forEach(feature => visit(feature.geometry.coordinates));
+    return frame;
+  });
+  expect(datasetFrame.west).toBeGreaterThanOrEqual(0); expect(datasetFrame.east).toBeLessThanOrEqual(390);
+  expect(datasetFrame.north).toBeGreaterThanOrEqual(0); expect(datasetFrame.south).toBeLessThanOrEqual(844);
   const key = await page.locator('.map-key').boundingBox(); expect(key.x).toBe(12); expect(key.y + key.height).toBe(808);
   await openInfo(page);
   await page.locator('#diagnostics summary').click();

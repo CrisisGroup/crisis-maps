@@ -118,7 +118,7 @@ function initMap() {
   if (!MAP_CONFIG.accessToken?.startsWith('pk.')) { showMapError('Configure a public Mapbox token in config.js. Secret tokens cannot be used in this demo.'); return false; }
   mapboxgl.accessToken = MAP_CONFIG.accessToken;
   try {
-    map = new mapboxgl.Map({ container: 'map', style: MAP_CONFIG.style, center: [47.5, 15.5], zoom: 5, projection: 'mercator', cooperativeGestures: true, attributionControl: true });
+    map = new mapboxgl.Map({ container: 'map', style: MAP_CONFIG.style, center: [47.5, 15.5], zoom: 5, maxBounds: MAP_CONFIG.maxBounds, projection: 'mercator', cooperativeGestures: true, attributionControl: true });
     map.addControl(new mapboxgl.NavigationControl({ visualizePitch: false }), 'top-right');
     map.addControl(new mapboxgl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-right');
     map.on('error', event => {
