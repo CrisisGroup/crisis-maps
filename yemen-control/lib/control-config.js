@@ -13,7 +13,7 @@ export const CONTROL_PRESENTATION = Object.freeze({ fillOpacity: 1 });
 export const CONTROL_RULES = Object.freeze([
   { group: 'Ansarallah', color: '#2D7974', matches: name => /^(Ansarallah-|Ansrallah-)/.test(name), description: 'Starts with Ansarallah- or Ansrallah-' },
   { group: 'STC', color: '#5B4779', matches: name => name.startsWith('STC-'), description: 'Starts with STC-' },
-  { group: 'Southern forces', color: '#A27525', matches: name => name.startsWith('Southern forces'), description: 'Starts with Southern forces, including labels mentioning STC' },
+  { group: 'Southern forces', color: '#dbaeb0', matches: name => name.startsWith('Southern forces'), description: 'Starts with Southern forces, including labels mentioning STC' },
   { group: 'NSF / Giants Brigades', color: '#2F5C7C', matches: name => name === 'NSF and Giants Brigades Taiz' || name.startsWith('YNA (NSF)(Giants Brigade)-'), description: 'Exact NSF and Giants Brigades Taiz, or prefix YNA (NSF)(Giants Brigade)-' },
   { group: 'YNA', color: '#9D414B', matches: name => /^(YNA-|YNA\*-)/.test(name), description: 'Starts with YNA- or YNA*-' },
   { group: 'KSA fortified post', color: '#715344', matches: name => name === 'KSA Fortified Post', description: 'Exact KSA Fortified Post' },
