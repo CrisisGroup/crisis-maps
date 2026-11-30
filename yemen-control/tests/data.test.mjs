@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { classifyName, CONTROL_CATEGORIES } from '../lib/control-config.js';
+import { classifyName, CONTROL_CATEGORIES, UNCLASSIFIED } from '../lib/control-config.js';
 import { classifyCollection, validateCollection, polygonOnly, summarize } from '../lib/data.js';
 import { convertKml } from '../lib/kml.js';
 import { refreshDataset, loadPublished } from '../lib/refresh.js';
@@ -64,7 +64,7 @@ test('name is preserved verbatim and unsafe text remains data', () => {
   const name = '  &lt;img src=x onerror=alert(1)&gt;  ';
   const feature = classifyCollection(convertKml(document(placemark(name, polygon())))).features[0];
   assert.equal(feature.properties.name, '  <img src=x onerror=alert(1)>  ');
-  assert.equal(feature.properties.control_color, '#929AA3');
+  assert.equal(feature.properties.control_color, UNCLASSIFIED.color);
   assert.equal(feature.properties.classification_status, 'needs_review');
 });
 

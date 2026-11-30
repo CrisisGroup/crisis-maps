@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { CONTROL_PRESENTATION } from '../../lib/control-config.js';
 const baseline = JSON.parse(readFileSync(new URL('../../data/bundled.geojson', import.meta.url), 'utf8'));
 
 test.beforeEach(async ({ page }) => {
@@ -54,7 +55,7 @@ test('real Mapbox render, shared legend, original baseline, labels and cooperati
       cooperative: map.getCooperativeGestures(),
     };
   });
-  expect(state.opacity).toBe(0.55); expect(state.labelsAbove).toBe(true); expect(state.cooperative).toBe(true);
+  expect(state.opacity).toBe(CONTROL_PRESENTATION.fillOpacity); expect(state.labelsAbove).toBe(true); expect(state.cooperative).toBe(true);
   const zoom = await page.evaluate(() => window.__testMap.getZoom());
   await page.locator('canvas').hover(); await page.mouse.wheel(0, -300); await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(zoom, 4);
