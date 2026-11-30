@@ -6,10 +6,10 @@
  * They do not establish alliances, expand acronyms, or verify territorial control.
  * Unknowns (including AA Zuqar Island and Hanish Islands) must stay visible.
  * The muted, darker palette follows the supplied reference's teal/red tones;
- * the remaining display categories keep distinct hues. Opacity is shared here
- * so the rendered fills retain the reference's depth on a light basemap.
+ * the remaining display categories keep distinct hues. Fills are fully opaque;
+ * opacity is configured here alongside the shared palette.
  */
-export const CONTROL_PRESENTATION = Object.freeze({ fillOpacity: 0.82 });
+export const CONTROL_PRESENTATION = Object.freeze({ fillOpacity: 1 });
 export const CONTROL_RULES = Object.freeze([
   { group: 'Ansarallah', color: '#2D7974', matches: name => /^(Ansarallah-|Ansrallah-)/.test(name), description: 'Starts with Ansarallah- or Ansrallah-' },
   { group: 'STC', color: '#5B4779', matches: name => name.startsWith('STC-'), description: 'Starts with STC-' },
