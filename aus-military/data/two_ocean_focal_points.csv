@@ -1,0 +1,3 @@
+id,site_id,name,latitude,longitude,ocean,concept,symbol,source_url,notes
+FOCUS_AU09,AU09,Fleet Base West,-32.2417,115.6833,Indian Ocean,Two-Ocean Basing Plan,star,https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east,Existing Australian fleet hub; does not imply a US base or a selected future east-coast submarine base.
+FOCUS_AU25,AU25,Fleet Base East,-33.863,151.224,Pacific Ocean,Two-Ocean Basing Plan,star,https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east,Existing Australian fleet hub; does not imply a US base or a selected future east-coast submarine base.

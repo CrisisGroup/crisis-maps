@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "FOCUS_AU09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.6833,
+          -32.2417
+        ]
+      },
+      "properties": {
+        "id": "FOCUS_AU09",
+        "site_id": "AU09",
+        "name": "Fleet Base West",
+        "ocean": "Indian Ocean",
+        "concept": "Two-Ocean Basing Plan",
+        "symbol": "star",
+        "source_url": "https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east",
+        "notes": "Existing Australian fleet hub; does not imply a US base or a selected future east-coast submarine base."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FOCUS_AU25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.224,
+          -33.863
+        ]
+      },
+      "properties": {
+        "id": "FOCUS_AU25",
+        "site_id": "AU25",
+        "name": "Fleet Base East",
+        "ocean": "Pacific Ocean",
+        "concept": "Two-Ocean Basing Plan",
+        "symbol": "star",
+        "source_url": "https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east",
+        "notes": "Existing Australian fleet hub; does not imply a US base or a selected future east-coast submarine base."
+      }
+    }
+  ]
+}

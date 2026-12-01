@@ -1,5 +1,50 @@
 # Australia’s maritime linkages
 
+## Two-ocean focal points
+
+The separate **Two-ocean focus** view shows Fleet Base West and Fleet Base East
+at the exact coordinates supplied in `data/two_ocean_focal_points.csv`.
+`data/ocean-focal-points.geojson` preserves the source metadata. `oceans.js`
+draws two tapered curved arrows from those anchors into the Indian and Pacific
+oceans. Control points and arrow endpoints are illustrative design choices,
+not sourced routes or operational deployments. Both hubs are Australian fleet
+facilities; this concept does not establish US basing or a future east-coast
+submarine-base selection. The ocean arrows and the US-linked inventory have
+separate views and never appear together.
+
+## Australia site inventory
+
+The map includes all 35 points supplied in `data/australia_us_aukus_sites.csv`,
+reviewed in that inventory on 30 November 2026. These are supplied research
+classifications, not independently reverified by this app. The original CSV is
+preserved; `data/australia-sites.geojson` is its map-ready counterpart.
+
+Each GeoJSON feature retains the CSV `id`, `map_category`,
+`joint_operation_status`, `status`, `us_role`, `aukus_link`, `map_layer`,
+`geographic_scope`, coordinate method, source URLs, notes and review date.
+Coordinates are numeric `[longitude, latitude]`; they represent points rather
+than surveyed facility boundaries. Update both the CSV and GeoJSON together.
+
+`sites.js` maps the ten source categories into seven legend groups: officially
+joint facilities, US-system facilities, US-contracted support, Australian
+access/collaboration sites, Australian training areas, AUKUS industry, and
+partner context. Exact category and joint-operation status remain visible in
+each popup. A US-system facility does not imply US ownership of an entire
+Australian base, and visiting forces, future plans and industry are not shown
+as jointly commanded bases. The JGGRS operational caveat is retained.
+
+All groups start enabled. Use the legend checkboxes to filter, or the site
+selector to access individual locations that overlap at the current scale.
+Australia close-up fits the mainland and Tasmania; choose Cocos airfield in
+the selector to inspect that outlying context point. Site points, labels and
+the inventory panel appear only in the Australia close-up view. Reset View
+and Pacific overview hide them and close any site popup; category filters
+are retained when returning to Australia.
+Markers, outlines and labels fade in together over 650 ms when entering the
+Australia view. Clicking a point eases the camera to its centre over 800 ms
+without changing zoom; the site selector also eases to the selected site,
+using its closer inspection zoom. Reduced-motion preferences skip animation.
+
 A static, one-page Mapbox GL JS app. No build step is required.
 
 ## GitHub Pages

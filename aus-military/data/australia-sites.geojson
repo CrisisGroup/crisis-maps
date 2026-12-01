@@ -1,0 +1,1090 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "AU01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.7375,
+          -23.8
+        ]
+      },
+      "properties": {
+        "id": "AU01",
+        "name": "Joint Defence Facility Pine Gap",
+        "map_label": "Pine Gap",
+        "state": "NT",
+        "facility_type": "intelligence",
+        "map_category": "joint_facility",
+        "joint_operation_status": "yes_official",
+        "status": "operating",
+        "us_role": "Satellite intelligence and missile early warning",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://en.wikipedia.org/wiki/Pine_Gap",
+        "source_url": "https://www.minister.defence.gov.au/statements/2023-02-09/securing-australias-sovereignty",
+        "notes": "Officially joint; Australian and US personnel. Predates AUKUS.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.882,
+          -23.698
+        ]
+      },
+      "properties": {
+        "id": "AU02",
+        "name": "Joint Geological and Geophysical Research Station",
+        "map_label": "JGGRS",
+        "state": "NT",
+        "facility_type": "nuclear_monitoring",
+        "map_category": "joint_facility",
+        "joint_operation_status": "yes_official_operational_caveat",
+        "status": "operating",
+        "us_role": "Seismic monitoring for nuclear-test detection",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://nautilus.org/briefing-books/australian-defence-facilities/joint-geological-and-geophysical-research-station/",
+        "source_url": "https://www.minister.defence.gov.au/statements/2023-02-09/securing-australias-sovereignty",
+        "notes": "Official Australian classification is joint. Richard Tanter reports day-to-day operation by USAF AFTAC with limited Australian participation; preserve this distinction.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1033,
+          -22.2192
+        ]
+      },
+      "properties": {
+        "id": "AU03",
+        "name": "Learmonth Solar Observatory",
+        "map_label": "Learmonth Solar Observatory",
+        "state": "WA",
+        "facility_type": "space_weather",
+        "map_category": "joint_facility",
+        "joint_operation_status": "yes_official",
+        "status": "operating",
+        "us_role": "Solar monitoring supporting space-weather forecasting",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://nautilus.org/wp-content/uploads/2022/09/North-West-Cape-defence-locations-with-US-access-from-north-to-south.pdf",
+        "source_url": "https://sws.bom.gov.au/World_Data_Centre/2/1/21",
+        "notes": "Bureau of Meteorology and US Air Force; distinct from RAAF Base Learmonth and Extended HANDS.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1656,
+          -21.8163
+        ]
+      },
+      "properties": {
+        "id": "AU04",
+        "name": "Naval Communication Station Harold E. Holt / North West Cape defence complex",
+        "map_label": "Harold E. Holt / Exmouth",
+        "state": "WA",
+        "facility_type": "communications_space",
+        "map_category": "australian_collaborative",
+        "joint_operation_status": "no",
+        "status": "operating",
+        "us_role": "Submarine communications; associated US-Australian space-surveillance systems",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://en.wikipedia.org/wiki/List_of_tallest_structures_in_Australia",
+        "source_url": "https://www.defence.gov.au/news-events/news/2025-03-18/new-lease-life-long-range-submarine-array",
+        "notes": "Point represents the VLF array. The wider Exmouth defence cluster includes the C-band radar, Space Surveillance Telescope and DARC. These have distinct operational arrangements. DARC entered US early-use operations before full acceptance; this does not make the whole complex jointly commanded.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.8422,
+          -28.695
+        ]
+      },
+      "properties": {
+        "id": "AU05",
+        "name": "Australian Defence Satellite Communications Station, Kojarena",
+        "map_label": "Kojarena",
+        "state": "WA",
+        "facility_type": "communications",
+        "map_category": "australian_collaborative",
+        "joint_operation_status": "no",
+        "status": "operating",
+        "us_role": "Hosts US-Australian satellite communications including MUOS and WGS",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://en.wikipedia.org/wiki/Australian_Defence_Satellite_Communications_Station",
+        "source_url": "https://www.minister.defence.gov.au/statements/2023-02-09/securing-australias-sovereignty",
+        "notes": "Australian-owned and controlled umbrella site; MUOS is a distinct US-system component. Do not classify the whole precinct as a formally joint-command base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0875,
+          -22.2276
+        ]
+      },
+      "properties": {
+        "id": "AU06",
+        "name": "Extended HANDS Ground Station Learmonth",
+        "map_label": "Extended HANDS",
+        "state": "WA",
+        "facility_type": "space_tracking",
+        "map_category": "us_system_facility",
+        "joint_operation_status": "not_established",
+        "status": "operating",
+        "us_role": "High-accuracy satellite orbit determination",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://nautilus.org/wp-content/uploads/2022/09/North-West-Cape-defence-locations-with-US-access-from-north-to-south.pdf",
+        "source_url": "https://nautilus.org/briefing-books/australian-defence-facilities/richard-tanter-the-north-west-cape-cluster-of-high-technology-defence-facilities/",
+        "notes": "US space-tracking facility; operational jointness not established by the sources used. Separate from the solar observatory.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.3503,
+          -29.0448
+        ]
+      },
+      "properties": {
+        "id": "AU07",
+        "name": "EWS-G remote ground station, Dongara",
+        "map_label": "Dongara weather ground station",
+        "state": "WA",
+        "facility_type": "space_weather",
+        "map_category": "us_system_facility",
+        "joint_operation_status": "not_established",
+        "status": "operating",
+        "us_role": "US military weather-satellite ground support",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.airandspaceforces.com/weapons/ews-g/",
+        "notes": "A technical ground station, not a troop base. Location and operating classification use public research.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.6473,
+          -34.729
+        ]
+      },
+      "properties": {
+        "id": "AU08",
+        "name": "NGA GPS Monitoring Station, Edinburgh",
+        "map_label": "Edinburgh GPS station",
+        "state": "SA",
+        "facility_type": "navigation",
+        "map_category": "us_system_facility",
+        "joint_operation_status": "not_established",
+        "status": "operating",
+        "us_role": "Monitoring of the US GPS constellation",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://archive.gps.gov/governance/advisory/meetings/2012-08/malys.pdf",
+        "notes": "Point is the publicly reported station at the DSTG Edinburgh precinct, not the RAAF airfield reference point. Technical facility, not a separate US garrison.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.6833,
+          -32.2417
+        ]
+      },
+      "properties": {
+        "id": "AU09",
+        "name": "HMAS Stirling / Fleet Base West",
+        "map_label": "Fleet Base West / Stirling",
+        "state": "WA",
+        "facility_type": "naval_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "operating_expansion",
+        "us_role": "US submarine visits and maintenance; SRF-West rotations planned from 2027",
+        "aukus_link": "direct",
+        "two_ocean_focus": "indian_ocean",
+        "map_layer": "us_footprint",
+        "geographic_scope": "coastal_island",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://en.wikipedia.org/wiki/HMAS_Stirling",
+        "source_url": "https://www.asa.gov.au/aukus/submarine-rotational-force-west",
+        "notes": "Includes co-located US Naval Support Activity Stirling. SRF-West is not yet the operating submarine rotation as of review date. Garden Island is offshore and causeway-connected.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.969,
+          -12.4331
+        ]
+      },
+      "properties": {
+        "id": "AU10",
+        "name": "Robertson Barracks",
+        "map_label": "Robertson Barracks",
+        "state": "NT",
+        "facility_type": "army_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "rotational",
+        "us_role": "Principal accommodation and support base for Marine Rotational Force-Darwin",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://defence.nt.gov.au/about-us/nt-defence-landscape",
+        "notes": "US rotation does not place the Australian base under joint command.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.864,
+          -12.4252
+        ]
+      },
+      "properties": {
+        "id": "AU11",
+        "name": "RAAF Base Darwin",
+        "map_label": "RAAF Darwin",
+        "state": "NT",
+        "facility_type": "air_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "rotational_expansion",
+        "us_role": "US aviation rotations and dedicated support infrastructure",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "Point represents the military precinct rather than the shared airport terminal.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.378,
+          -14.5211
+        ]
+      },
+      "properties": {
+        "id": "AU12",
+        "name": "RAAF Base Tindal",
+        "map_label": "RAAF Tindal",
+        "state": "NT",
+        "facility_type": "air_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "rotational_expansion",
+        "us_role": "US aircraft deployments and expanded fuel and airfield infrastructure",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YPTN/",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          152.7112,
+          -27.6354
+        ]
+      },
+      "properties": {
+        "id": "AU13",
+        "name": "RAAF Base Amberley",
+        "map_label": "RAAF Amberley",
+        "state": "QLD",
+        "facility_type": "air_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "rotational",
+        "us_role": "US aircraft rotations including Bomber Task Force activity",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YAMB/",
+        "source_url": "https://www.minister.defence.gov.au/statements/2024-08-07/joint-statement-australia-us-ministerial-consultations-ausmin-2024",
+        "notes": "",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.09,
+          -22.2352
+        ]
+      },
+      "properties": {
+        "id": "AU14",
+        "name": "RAAF Base Learmonth",
+        "map_label": "RAAF Learmonth",
+        "state": "WA",
+        "facility_type": "air_base",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "episodic_planned_expansion",
+        "us_role": "US aircraft operating access and potential force-posture upgrades",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YPLM/",
+        "source_url": "https://www.war.gov/News/Transcripts/Transcript/Article/3864890/2024-australia-us-ministerial-consultations-press-conference/",
+        "notes": "An Australian bare base with episodic activation; not a permanent US garrison.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.8283,
+          -17.5814
+        ]
+      },
+      "properties": {
+        "id": "AU15",
+        "name": "RAAF Base Curtin",
+        "map_label": "RAAF Curtin",
+        "state": "WA",
+        "facility_type": "air_base",
+        "map_category": "australian_access_planning",
+        "joint_operation_status": "no",
+        "status": "existing_base_upgrade_scoping",
+        "us_role": "Potential enhanced US force-posture access and infrastructure",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YCIN/",
+        "source_url": "https://www.minister.defence.gov.au/statements/2024-08-07/joint-statement-australia-us-ministerial-consultations-ausmin-2024",
+        "notes": "Existing Australian bare base; source confirms upgrade surveys rather than a permanent US deployment.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.087,
+          -12.6239
+        ]
+      },
+      "properties": {
+        "id": "AU16",
+        "name": "RAAF Base Scherger",
+        "map_label": "RAAF Scherger",
+        "state": "QLD",
+        "facility_type": "air_base",
+        "map_category": "australian_access_planning",
+        "joint_operation_status": "no",
+        "status": "existing_base_upgrade_scoping",
+        "us_role": "US exercise access; potential enhanced force-posture upgrades",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YBSG/",
+        "source_url": "https://www.minister.defence.gov.au/statements/2024-08-07/joint-statement-australia-us-ministerial-consultations-ausmin-2024",
+        "notes": "Existing Australian bare base. Upgrade scoping does not establish a US garrison.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.924,
+          -36.146
+        ]
+      },
+      "properties": {
+        "id": "AU17",
+        "name": "Gaza Ridge North Barracks / Bandiana logistics area",
+        "map_label": "Bandiana",
+        "state": "VIC",
+        "facility_type": "logistics",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "prepositioning_expansion",
+        "us_role": "Pre-positioned US Army vehicles and materiel",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "barracks_area_representative_point",
+        "coordinate_source_url": "https://en.wikipedia.org/wiki/Gaza_Ridge_Barracks",
+        "source_url": "https://www.defence.gov.au/news-events/news/2023-09-13/new-aussie-home-us-materiel",
+        "notes": "Representative Bandiana/Gaza Ridge barracks point; not a surveyed warehouse location. Further US logistics development is distinct from existing stores.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.901,
+          -12.4749
+        ]
+      },
+      "properties": {
+        "id": "AU18",
+        "name": "East Arm Bulk Fuel Storage Facility / Project Caymus",
+        "map_label": "East Arm fuel storage",
+        "state": "NT",
+        "facility_type": "logistics",
+        "map_category": "us_contracted_support",
+        "joint_operation_status": "no",
+        "status": "operating",
+        "us_role": "Fuel storage supporting US Pacific air and naval forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://landdevcorp.com.au/system/files/uploads/files/2026/2025-26-annual-report_web.pdf",
+        "notes": "Crowley-operated under US contract; commercial support infrastructure rather than a jointly commanded military base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.8289,
+          -12.4586
+        ]
+      },
+      "properties": {
+        "id": "AU19",
+        "name": "HMAS Coonawarra / Larrakeyah Defence Precinct",
+        "map_label": "Coonawarra / Larrakeyah",
+        "state": "NT",
+        "facility_type": "naval_army_precinct",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "visits_rotational_support",
+        "us_role": "US warship access and Darwin force-posture support",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/news-events/releases/2024-05-30/us-submarine-tender-anchors-australia",
+        "notes": "One map record combines the adjacent naval base and Larrakeyah Barracks to avoid overlapping national-scale symbols.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9125,
+          -12.4295
+        ]
+      },
+      "properties": {
+        "id": "AU20",
+        "name": "Defence Establishment Berrimah",
+        "map_label": "DE Berrimah",
+        "state": "NT",
+        "facility_type": "logistics",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "rotational_support",
+        "us_role": "Support for the US Marine rotation",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Public research identifies a US Marine logistics role. Australian support establishment within the broader Darwin footprint.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0232,
+          -12.4878
+        ]
+      },
+      "properties": {
+        "id": "AU21",
+        "name": "Defence Accommodation Precinct Darwin, Howard Springs",
+        "map_label": "Howard Springs accommodation",
+        "state": "NT",
+        "facility_type": "accommodation",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "visiting_forces_support",
+        "us_role": "Accommodation for visiting forces including US personnel",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Accommodation site, not an independent US combat base. Distinct from adjacent Howard Springs North training facilities.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9822,
+          -12.3589
+        ]
+      },
+      "properties": {
+        "id": "AU22",
+        "name": "Shoal Bay Receiving Station",
+        "map_label": "Shoal Bay",
+        "state": "NT",
+        "facility_type": "intelligence",
+        "map_category": "australian_collaborative",
+        "joint_operation_status": "no",
+        "status": "operating",
+        "us_role": "Signals intelligence collaboration within Five Eyes",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://nautilus.org/publications/books/australian-forces-abroad/defence-facilities/shoal-bay-receiving-station/",
+        "notes": "Australian signals site with reported US collaboration; no evidence here of formal shared command. HF receiving infrastructure relocation is separate from its other functions.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU23",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.1975,
+          -35.3484
+        ]
+      },
+      "properties": {
+        "id": "AU23",
+        "name": "HMAS Harman",
+        "map_label": "HMAS Harman",
+        "state": "ACT",
+        "facility_type": "communications_intelligence",
+        "map_category": "australian_collaborative",
+        "joint_operation_status": "no",
+        "status": "operating",
+        "us_role": "Australian communications and intelligence functions with reported US integration",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Included as a reported alliance-support site; not classified as a jointly operated base. Does not imply all components are accessible to the US.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.7929,
+          -19.3196
+        ]
+      },
+      "properties": {
+        "id": "AU24",
+        "name": "Lavarack Barracks",
+        "map_label": "Lavarack Barracks",
+        "state": "QLD",
+        "facility_type": "army_logistics",
+        "map_category": "australian_hosting_us",
+        "joint_operation_status": "no",
+        "status": "exercise_logistics_support",
+        "us_role": "US exercise and theatre logistics activity",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "us_footprint",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Australian Army base; US presence varies. A proposed Queensland logistics support area is not assumed to be located here.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.224,
+          -33.863
+        ]
+      },
+      "properties": {
+        "id": "AU25",
+        "name": "Fleet Base East / Garden Island Defence Precinct / HMAS Kuttabul",
+        "map_label": "Fleet Base East / Sydney",
+        "state": "NSW",
+        "facility_type": "naval_base",
+        "map_category": "australian_port_access",
+        "joint_operation_status": "no",
+        "status": "port_visits",
+        "us_role": "Visits and support for US naval vessels",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "pacific_ocean",
+        "map_layer": "naval_context",
+        "geographic_scope": "mainland",
+        "coordinate_method": "precinct_representative_point",
+        "coordinate_source_url": "https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east",
+        "source_url": "https://www.defence.gov.au/news-events/news/2025-05-28/uss-blue-ridge-makes-port-call-indo-pacific-patrol",
+        "notes": "Existing Australian fleet hub, not the location of a selected future east-coast nuclear-submarine base. Garden Island here is connected to the mainland.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.771,
+          -32.154
+        ]
+      },
+      "properties": {
+        "id": "AU26",
+        "name": "Henderson Defence Precinct",
+        "map_label": "Henderson",
+        "state": "WA",
+        "facility_type": "industrial",
+        "map_category": "aukus_industrial",
+        "joint_operation_status": "no",
+        "status": "development",
+        "us_role": "Planned nuclear-submarine maintenance and sustainment for Australia and AUKUS partners",
+        "aukus_link": "direct",
+        "two_ocean_focus": "",
+        "map_layer": "aukus_industry",
+        "geographic_scope": "mainland",
+        "coordinate_method": "indicative_industrial_area_point",
+        "coordinate_source_url": "https://www.minister.defence.gov.au/media-releases/2026-08-24/albanese-cook-governments-select-site-henderson-defence-precinct",
+        "source_url": "https://www.defence.gov.au/business-industry/industry-capability-programs/continuous-naval-shipbuilding-sustainment-enterprise/henderson-defence-precinct",
+        "notes": "Indicative industrial-area point, not a surveyed boundary or confirmed dock location. Not a US base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.512,
+          -34.775
+        ]
+      },
+      "properties": {
+        "id": "AU27",
+        "name": "Osborne Naval Shipyard / future Submarine Construction Yard",
+        "map_label": "Osborne",
+        "state": "SA",
+        "facility_type": "industrial",
+        "map_category": "aukus_industrial",
+        "joint_operation_status": "no",
+        "status": "operating_yard_future_ssn_construction",
+        "us_role": "Future Australian SSN-AUKUS construction",
+        "aukus_link": "direct",
+        "two_ocean_focus": "",
+        "map_layer": "aukus_industry",
+        "geographic_scope": "mainland",
+        "coordinate_method": "indicative_industrial_area_point",
+        "coordinate_source_url": "https://www.ani.com.au/osborne-naval-shipyard/",
+        "source_url": "https://www.asa.gov.au/industry-qualification-pathways",
+        "notes": "Point represents the shipyard area; not a surveyed centroid of the future construction yard. Australian shipbuilding site, not a US base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9804,
+          -12.4132
+        ]
+      },
+      "properties": {
+        "id": "AU28",
+        "name": "Robertson Barracks Close Training Area",
+        "map_label": "Robertson training area",
+        "state": "NT",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.8221,
+          -12.8596
+        ]
+      },
+      "properties": {
+        "id": "AU29",
+        "name": "Mount Bundey Training Area",
+        "map_label": "Mount Bundey",
+        "state": "NT",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.8528,
+          -12.7926
+        ]
+      },
+      "properties": {
+        "id": "AU30",
+        "name": "Kangaroo Flats Training Area",
+        "map_label": "Kangaroo Flats",
+        "state": "NT",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU31",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4663,
+          -15.5736
+        ]
+      },
+      "properties": {
+        "id": "AU31",
+        "name": "Bradshaw Field Training Area",
+        "map_label": "Bradshaw",
+        "state": "NT",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.defence.gov.au/defence-activities/programs-initiatives/united-states-force-posture-initiatives/infrastructure-developments",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.9165,
+          -15.7422
+        ]
+      },
+      "properties": {
+        "id": "AU32",
+        "name": "Delamere Air Weapons Range",
+        "map_label": "Delamere",
+        "state": "NT",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU33",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.3386,
+          -22.8251
+        ]
+      },
+      "properties": {
+        "id": "AU33",
+        "name": "Shoalwater Bay Training Area",
+        "map_label": "Shoalwater Bay",
+        "state": "QLD",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://www.minister.defence.gov.au/statements/2024-08-07/joint-statement-australia-us-ministerial-consultations-ausmin-2024",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.8108,
+          -17.8913
+        ]
+      },
+      "properties": {
+        "id": "AU34",
+        "name": "Tully Military Training Area / Jungle Training Wing",
+        "map_label": "Tully",
+        "state": "QLD",
+        "facility_type": "training_area",
+        "map_category": "australian_training_access",
+        "joint_operation_status": "no",
+        "status": "exercise_use",
+        "us_role": "Training and exercises involving US forces",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "training",
+        "geographic_scope": "mainland",
+        "coordinate_method": "published_representative_point",
+        "coordinate_source_url": "https://ausbases.au/ausbases/bases",
+        "source_url": "https://ausbases.au/ausbases/bases",
+        "notes": "Representative range/control-area point; not the centroid or boundary of the full training area. Training access does not make this a US-operated base.",
+        "reviewed_on": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AU35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.8341,
+          -12.1922
+        ]
+      },
+      "properties": {
+        "id": "AU35",
+        "name": "Cocos (Keeling) Islands Airfield",
+        "map_label": "Cocos airfield",
+        "state": "External territory",
+        "facility_type": "airfield",
+        "map_category": "australian_partner_context",
+        "joint_operation_status": "no",
+        "status": "upgrade_underway",
+        "us_role": "Australian and partner operating potential; not established here as a US base",
+        "aukus_link": "broader_alliance",
+        "two_ocean_focus": "",
+        "map_layer": "external_context",
+        "geographic_scope": "external_territory",
+        "coordinate_method": "airfield_reference_point",
+        "coordinate_source_url": "https://ourairports.com/airports/YPCC/",
+        "source_url": "https://www.defence.gov.au/about/locations-property/infrastructure-projects/cocos-keeling-islands-airfield-upgrade",
+        "notes": "Optional outlying context only. US welcomed Australian upgrades at AUSMIN 2024; no confirmed dedicated US basing arrangement established by this inventory.",
+        "reviewed_on": "2026-11-30"
+      }
+    }
+  ]
+}

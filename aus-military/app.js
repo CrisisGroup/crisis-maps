@@ -29,12 +29,14 @@
     if (name !== 'australia') {
       view.zoom += Math.min(0, Math.log2(window.innerWidth / 900), Math.log2(window.innerHeight / 900));
     }
+    if (name === 'oceans' && window.innerWidth <= 600) view.zoom -= 0.4;
     view.padding = window.innerWidth > 600
       ? { top: 0, bottom: 120, left: 180, right: 0 }
       : { top: 0, bottom: 0, left: 0, right: 0 };
     return view;
   };
   let map;
+  let activeView = 'opening';
   try {
     mapboxgl.accessToken = config.accessToken;
     map = new mapboxgl.Map({
@@ -89,8 +91,22 @@
       paint: { 'line-color': '#dfae74', 'line-width': 2, 'line-opacity': 0.85 }
     });
     buttons.forEach((button) => { button.disabled = false; });
+    window.initAustraliaSites(map, () => activeView);
+    window.initOceanFocus(map, () => activeView);
   });
   buttons.forEach((button) => button.addEventListener('click', () => {
+    activeView = button.dataset.view;
+    map.fire('viewchange', { view: activeView });
+    if (button.dataset.view === 'australia') {
+      map.fitBounds([[112, -44], [154, -10]], {
+        bearing: -15, pitch: 25,
+        padding: window.innerWidth > 900
+          ? { top: 70, bottom: 80, left: 350, right: 350 }
+          : { top: 285, bottom: 110, left: 35, right: 35 },
+        maxZoom: 4.5, duration: reducedMotion.matches ? 0 : 1800
+      });
+      return;
+    }
     map.flyTo({ ...camera(button.dataset.view), duration: reducedMotion.matches ? 0 : 1800 });
   }));
 })();

@@ -41,3 +41,40 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 @media (prefers-reduced-motion: reduce) {
   .views button { transition: none; }
 }
+
+/* Inventory legend follows the translucent white panels in rok-bases. */
+.sites-panel { position: absolute; right: 20px; bottom: 55px; width: 310px; max-height: 72svh; overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
+.sites-panel summary { padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
+#site-count { font-size: 13px; white-space: nowrap; }
+.sites-panel-body { padding: 0 14px 14px; }
+.sites-panel p { margin: 0 0 12px; line-height: 1.35; }
+.site-filter { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; line-height: 1.25; }
+.site-filter input { accent-color: #173f49; flex: 0 0 auto; }
+.site-swatch { width: 12px; height: 12px; border: 1px solid #173f49; border-radius: 50%; flex: 0 0 auto; }
+.site-select-label { display: block; margin-top: 14px; font-weight: 600; }
+#site-select { width: 100%; min-height: 44px; margin: 6px 0 12px; font: inherit; color: #222; background: #fff; }
+.site-data-note, #sites-message { font-size: 12px; }
+.sites-panel a, .site-details a { color: #145465; text-decoration: underline; }
+.sites-panel :focus-visible { outline: 2px solid #173f49; outline-offset: 2px; }
+.site-popup { z-index: 3; }
+.site-popup .mapboxgl-popup-content { color: #222; background: #fff; padding: 20px 16px 14px; max-height: 56svh; overflow-y: auto; font-size: 14px; line-height: 1.4; }
+.site-popup .mapboxgl-popup-close-button { color: #222; font-size: 24px; width: 34px; height: 34px; }
+.site-details h2 { margin: 8px 0; font-size: 21px; line-height: 1.15; }
+.site-details p { margin: 8px 0; }
+.site-category { color: #145465; font-weight: 600; padding-right: 15px; }
+.site-details dl { margin: 12px 0; }
+.site-details dt { font-weight: 600; margin-top: 8px; }
+.site-details dd { margin: 0; }
+.site-notes { border-top: 1px solid #ccc; padding-top: 10px; }
+.site-sources { display: flex; gap: 14px; }
+.ocean-note { position: absolute; right: 20px; bottom: 55px; width: 310px; padding: 14px; color: #222; background: rgba(255,255,255,.94); font-size: 14px; box-shadow: 0 2px 4px #0004; }
+.ocean-note h2 { margin: 0 0 10px; font-size: 21px; }
+.ocean-note p { margin: 10px 0; line-height: 1.4; }
+.ocean-note a { color: #145465; }
+@media (max-width: 900px) {
+  .ocean-note { left: 14px; right: 14px; bottom: 55px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
+  .ocean-note h2 { font-size: 17px; }
+  .sites-panel { left: 14px; right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
+  .site-popup .mapboxgl-popup-content { max-height: 42svh; }
+  .caption { display: none; }
+}
