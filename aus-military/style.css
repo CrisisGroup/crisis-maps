@@ -16,8 +16,6 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 .views button:hover { background: #fff; color: #000; }
 .views button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .views button:disabled { cursor: wait; opacity: .6; }
-.caption { position: absolute; bottom: 22px; left: calc(5% + 10px); font-size: 12px; letter-spacing: .09em; pointer-events: none; text-shadow: 0 2px 8px #07141e; }
-.caption span { margin: 0 10px; }
 .status { position: absolute; right: 58px; top: 12px; max-width: 320px; margin: 0; font-size: 16px; line-height: 1.5; padding: 10px 15px; color: #333; background: rgba(255, 255, 255, .9); box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
 .status[hidden] { display: none; }
 .mapboxgl-map, .mapboxgl-popup-content, .mapboxgl-scroll-zoom-blocker { font-family: gill-sans-nova, sans-serif; }
@@ -35,7 +33,6 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
   .hint, .rule { display: none; }
   .views { gap: 7px; margin-top: 18px; }
   .views button { font-size: 14px; }
-  .caption { left: 22px; bottom: 40px; font-size: 10px; }
   .status { top: auto; bottom: 85px; right: 20px; left: 20px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -45,7 +42,6 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 /* Inventory legend follows the translucent white panels in rok-bases. */
 .sites-panel { position: absolute; right: 20px; bottom: 55px; width: 310px; max-height: 72svh; overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
 .sites-panel summary { padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
-#site-count { font-size: 13px; white-space: nowrap; }
 .sites-panel-body { padding: 0 14px 14px; }
 .sites-panel p { margin: 0 0 12px; line-height: 1.35; }
 .site-filter { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; line-height: 1.25; }
@@ -76,5 +72,4 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
   .ocean-note h2 { font-size: 17px; }
   .sites-panel { left: 14px; right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
   .site-popup .mapboxgl-popup-content { max-height: 42svh; }
-  .caption { display: none; }
 }

@@ -32,7 +32,6 @@ window.initAustraliaSites = async function (map, getActiveView) {
   const filters = document.getElementById('site-filters');
   const select = document.getElementById('site-select');
   const message = document.getElementById('sites-message');
-  const count = document.getElementById('site-count');
   panel.open = window.innerWidth > 900;
   const enabled = new Set(Object.keys(groups));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -167,8 +166,9 @@ window.initAustraliaSites = async function (map, getActiveView) {
       for (const feature of [...visible].sort((a, b) => a.properties.map_label.localeCompare(b.properties.map_label))) {
         select.add(new Option(`${feature.properties.map_label} · ${feature.properties.state}`, feature.properties.id));
       }
-      count.textContent = `${visible.length} / ${data.features.length}`;
-      message.textContent = `${visible.length} sites shown. Select a marker or choose a site for details and sources.`;
+      message.textContent = visible.length
+        ? 'Select a marker or choose a site for details and sources.'
+        : 'No categories selected. Select a category to show sites.';
     }
     for (const [key, group] of Object.entries(groups)) {
       const label = element('label', '', 'site-filter');
@@ -182,8 +182,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
       swatch.style.backgroundColor = group.color;
       swatch.style.borderColor = group.stroke;
       swatch.setAttribute('aria-hidden', 'true');
-      const total = data.features.filter(f => f.properties.display_group === key).length;
-      label.append(input, swatch, element('span', `${group.label} (${total})`));
+      label.append(input, swatch, element('span', group.label));
       filters.append(label);
     }
     updateFilters();

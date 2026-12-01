@@ -38,7 +38,7 @@ selector to access individual locations that overlap at the current scale.
 Australia close-up fits the mainland and Tasmania; choose Cocos airfield in
 the selector to inspect that outlying context point. Site points, labels and
 the inventory panel appear only in the Australia close-up view. Reset View
-and Pacific overview hide them and close any site popup; category filters
+and Two-ocean focus hide them and close any site popup; category filters
 are retained when returning to Australia.
 Markers, outlines and labels fade in together over 650 ms when entering the
 Australia view. Clicking a point eases the camera to its centre over 800 ms
@@ -84,7 +84,8 @@ An internet connection is required for Mapbox's JavaScript, styles and tiles.
 `config.js` contains the public Mapbox token, basemap and three camera presets.
 The opening camera uses globe projection, a 30° pitch and a −28° bearing
 (northwest), centered at 135°E, 8°S with a desktop zoom of 2.8. It focuses on
-Australia and Asia; use Pacific overview to see the US west coast.
+Australia and Asia. The three views are Reset View, Australia close-up and
+Two-ocean focus.
 Navigation is constrained by `maxBounds` from 65°E to 250°E (110°W), and
 55°S to 65°N. The unwrapped eastern longitude keeps the bounds continuous
 across the Pacific antimeridian. Mapbox may adjust zoom to respect these bounds.

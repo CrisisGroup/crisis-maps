@@ -26,20 +26,19 @@
       <p class="hint">Drag to explore · <span id="zoom-hint">Ctrl / Cmd + scroll to zoom</span><br>Right-drag to tilt and rotate</p>
     <nav class="views" aria-label="Map views">
       <button type="button" data-view="opening">Reset View</button>
-      <button type="button" data-view="pacific">Pacific overview</button>
       <button type="button" data-view="australia">Australia close-up</button>
       <button type="button" data-view="oceans">Two-ocean focus</button>
     </nav>
     </header>
     <details class="sites-panel" id="sites-panel" hidden>
-      <summary>Australia · US-linked sites <span id="site-count"></span></summary>
+      <summary>Australia · US-linked sites</summary>
       <div class="sites-panel-body">
-        <p>US and joint facilities, Australian host sites and related infrastructure. Access or collaboration does not imply joint command.</p>
+        <p>US and joint facilities, Australian host sites and related infrastructure.</p>
         <div id="site-filters" role="group" aria-label="Site categories"></div>
         <label class="site-select-label" for="site-select">Find a site (including overlapping locations)</label>
         <select id="site-select" disabled><option value="">Loading sites…</option></select>
         <p id="sites-message" role="status">Loading site inventory…</p>
-        <p class="site-data-note">Representative points, not facility boundaries. Inventory reviewed 30 November 2026.</p>
+        <p class="site-data-note">Points are representative, not indicating boundaries. Data updated 30 November 2026.</p>
         <a href="data/australia_us_aukus_sites.csv" download>Download source inventory (CSV)</a>
       </div>
     </details>
@@ -51,7 +50,6 @@
       <a href="https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east" target="_blank" rel="noopener noreferrer">Australian Navy · Two-Ocean Basing Plan</a>
     </aside>
     <p id="status" class="status" role="status">Loading globe…</p>
-    <p class="caption">MARITIME GEOGRAPHY <span aria-hidden="true">/</span> AUSTRALIA</p>
   </main>
 </body>
 </html>
