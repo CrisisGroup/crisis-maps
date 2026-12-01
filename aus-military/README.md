@@ -29,7 +29,7 @@ than surveyed facility boundaries. Update both the CSV and GeoJSON together.
 joint facilities, US-system facilities, US-contracted support, Australian
 access/collaboration sites, Australian training areas, AUKUS industry, and
 partner context. Exact category and joint-operation status remain visible in
-each popup. A US-system facility does not imply US ownership of an entire
+each details drawer. A US-system facility does not imply US ownership of an entire
 Australian base, and visiting forces, future plans and industry are not shown
 as jointly commanded bases. The JGGRS operational caveat is retained.
 
@@ -38,12 +38,16 @@ selector to access individual locations that overlap at the current scale.
 Australia close-up fits the mainland and Tasmania; choose Cocos airfield in
 the selector to inspect that outlying context point. Site points, labels and
 the inventory panel appear only in the Australia close-up view. Reset View
-and Two-ocean focus hide them and close any site popup; category filters
+and Two-ocean focus hide them and close the site drawer; category filters
 are retained when returning to Australia.
 Markers, outlines and labels fade in together over 650 ms when entering the
 Australia view. Clicking a point eases the camera to its centre over 800 ms
 without changing zoom; the site selector also eases to the selected site,
 using its closer inspection zoom. Reduced-motion preferences skip animation.
+The legend sits at bottom left. Site details slide in from the right on desktop
+and from the bottom on mobile, with independently scrolling content. The camera
+centres the selected site in the remaining map area. Close with the × button or
+Escape; keyboard focus returns to the selector or map.
 
 A static, one-page Mapbox GL JS app. No build step is required.
 

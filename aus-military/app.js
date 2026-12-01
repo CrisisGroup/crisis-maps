@@ -101,7 +101,7 @@
       map.fitBounds([[112, -44], [154, -10]], {
         bearing: -15, pitch: 25,
         padding: window.innerWidth > 900
-          ? { top: 70, bottom: 80, left: 350, right: 350 }
+          ? { top: 70, bottom: 80, left: 350, right: 70 }
           : { top: 285, bottom: 110, left: 35, right: 35 },
         maxZoom: 4.5, duration: reducedMotion.matches ? 0 : 1800
       });

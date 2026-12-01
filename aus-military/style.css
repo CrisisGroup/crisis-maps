@@ -40,7 +40,7 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 }
 
 /* Inventory legend follows the translucent white panels in rok-bases. */
-.sites-panel { position: absolute; right: 20px; bottom: 55px; width: 310px; max-height: 72svh; overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
+.sites-panel { position: absolute; left: 20px; bottom: 55px; width: 310px; max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
 .sites-panel summary { padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
 .sites-panel-body { padding: 0 14px 14px; }
 .sites-panel p { margin: 0 0 12px; line-height: 1.35; }
@@ -52,9 +52,14 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 .site-data-note, #sites-message { font-size: 12px; }
 .sites-panel a, .site-details a { color: #145465; text-decoration: underline; }
 .sites-panel :focus-visible { outline: 2px solid #173f49; outline-offset: 2px; }
-.site-popup { z-index: 3; }
-.site-popup .mapboxgl-popup-content { color: #222; background: #fff; padding: 20px 16px 14px; max-height: 56svh; overflow-y: auto; font-size: 14px; line-height: 1.4; }
-.site-popup .mapboxgl-popup-close-button { color: #222; font-size: 24px; width: 34px; height: 34px; }
+.site-drawer { position: absolute; z-index: 4; top: 0; right: 0; bottom: 32px; width: 400px; max-width: 44vw; display: flex; flex-direction: column; background: #fff; color: #222; box-shadow: -4px 0 24px #0005; transform: translateX(105%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+.site-drawer.is-open { transform: translateX(0); visibility: visible; transition: transform .3s ease; }
+.site-drawer-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #d7dedd; color: #173f49; font-size: 15px; font-weight: 600; }
+#site-drawer-close { width: 44px; height: 44px; border: 1px solid #b6c5c8; border-radius: 4px; background: #fff; color: #173f49; font: inherit; font-size: 28px; cursor: pointer; }
+#site-drawer-close:hover { color: #fff; background: #173f49; }
+.site-drawer :focus-visible { outline: 2px solid #173f49; outline-offset: 3px; }
+.site-drawer-content { overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 28px; font-size: 16px; line-height: 1.5; min-height: 0; }
+.drawer-open .mapboxgl-ctrl-top-right { right: calc(min(400px, 44vw) + 8px); }
 .site-details h2 { margin: 8px 0; font-size: 21px; line-height: 1.15; }
 .site-details p { margin: 8px 0; }
 .site-category { color: #145465; font-weight: 600; padding-right: 15px; }
@@ -71,5 +76,18 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
   .ocean-note { left: 14px; right: 14px; bottom: 55px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
   .ocean-note h2 { font-size: 17px; }
   .sites-panel { left: 14px; right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
-  .site-popup .mapboxgl-popup-content { max-height: 42svh; }
+  .site-drawer { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; height: 52svh; max-height: 560px; border-radius: 16px 16px 0 0; transform: translateY(105%); box-shadow: 0 -4px 24px #0005; }
+  .site-drawer.is-open { transform: translateY(0); }
+  .site-drawer-bar { padding: 8px 16px; }
+  .site-drawer-content { padding: 14px 20px calc(24px + env(safe-area-inset-bottom)); font-size: 15px; }
+  .drawer-open .mapboxgl-ctrl-top-right { right: 8px; }
+  .drawer-open .mapboxgl-ctrl-bottom-left, .drawer-open .mapboxgl-ctrl-bottom-right { bottom: min(52svh, 560px); }
+  .drawer-open .sites-panel { visibility: hidden; }
+  .drawer-open .intro .eyebrow, .drawer-open .intro .description, .drawer-open .intro .hint, .drawer-open .intro .rule { display: none; }
+  .drawer-open .intro h1 { font-size: 22px; }
+  .drawer-open .views { margin-top: 10px; gap: 5px; }
+  .drawer-open .views button { font-size: 12px; min-height: 36px; padding: 5px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-drawer, .site-drawer.is-open { transition: none; }
 }

@@ -35,7 +35,41 @@ window.initAustraliaSites = async function (map, getActiveView) {
   panel.open = window.innerWidth > 900;
   const enabled = new Set(Object.keys(groups));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let popup;
+  const drawer = document.getElementById('site-drawer');
+  const drawerContent = document.getElementById('site-drawer-content');
+  const drawerClose = document.getElementById('site-drawer-close');
+  const main = document.querySelector('main');
+  let selectedSite;
+  let returnFocus;
+  function drawerPadding() {
+    return window.innerWidth <= 900
+      ? { top: 130, bottom: drawer.offsetHeight, left: 0, right: 0 }
+      : { top: 0, bottom: 0, left: 0, right: drawer.offsetWidth };
+  }
+  function closeDrawer(restoreFocus = false, resetCamera = false) {
+    const wasOpen = drawer.classList.contains('is-open');
+    selectedSite = null;
+    drawer.classList.remove('is-open');
+    main.classList.remove('drawer-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
+    if (restoreFocus && wasOpen) {
+      if (returnFocus === select && !panel.hidden) panel.open = true;
+      const target = returnFocus?.isConnected && !returnFocus.closest('[hidden]') ? returnFocus : map.getCanvas();
+      target.focus({ preventScroll: true });
+    }
+    if (resetCamera && wasOpen) map.easeTo({ padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion.matches ? 0 : 250 });
+  }
+  drawerClose.addEventListener('click', () => closeDrawer(true, true));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+      event.preventDefault();
+      closeDrawer(true, true);
+    }
+  });
+  map.on('resize', () => {
+    if (selectedSite) map.easeTo({ center: selectedSite.geometry.coordinates, padding: drawerPadding(), duration: 0 });
+  });
   let fadeFrame;
   function setSiteOpacity(opacity) {
     if (map.getLayer('australia-sites-points')) {
@@ -52,7 +86,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
     for (const layer of ['australia-sites-points', 'australia-sites-labels']) {
       if (map.getLayer(layer)) map.setLayoutProperty(layer, 'visibility', visible ? 'visible' : 'none');
     }
-    popup?.remove();
+    closeDrawer();
     map.getCanvas().style.cursor = '';
     if (visible && map.getLayer('australia-sites-points')) {
       if (reducedMotion.matches) {
@@ -121,7 +155,9 @@ window.initAustraliaSites = async function (map, getActiveView) {
       const p = feature.properties;
       const content = element('article', '', 'site-details');
       content.append(element('p', categories[p.map_category][1], 'site-category'));
-      content.append(element('h2', p.name));
+      const title = element('h2', p.name);
+      title.id = 'site-drawer-title';
+      content.append(title);
       content.append(element('p', `${p.state} · ${humanize(p.facility_type)}`));
       const fields = document.createElement('dl');
       for (const [label, value] of [
@@ -140,19 +176,22 @@ window.initAustraliaSites = async function (map, getActiveView) {
         links.append(link);
       }
       content.append(links);
-      popup?.remove();
+      returnFocus = zoomToSite ? select : map.getCanvas();
+      selectedSite = feature;
+      drawerContent.replaceChildren(content);
+      drawerContent.scrollTop = 0;
+      drawer.inert = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      drawer.classList.add('is-open');
+      main.classList.add('drawer-open');
       if (window.innerWidth <= 900) panel.open = false;
       map.easeTo({
         center: feature.geometry.coordinates,
         ...(zoomToSite ? { zoom: 6.5, pitch: 0, bearing: 0 } : {}),
-        padding: { top: 0, bottom: 0, left: 0, right: 0 },
+        padding: drawerPadding(),
         duration: reducedMotion.matches ? 0 : 800
       });
-      // Mapbox's automatic link focus would scroll long details past the title.
-      popup = new mapboxgl.Popup({ maxWidth: '360px', className: 'site-popup', offset: 12, focusAfterOpen: false })
-        .setLngLat(feature.geometry.coordinates).setDOMContent(content).addTo(map);
-      content.tabIndex = -1;
-      content.focus({ preventScroll: true });
+      drawerClose.focus({ preventScroll: true });
       select.value = p.id;
     }
 
@@ -160,7 +199,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
       const expression = ['in', ['get', 'display_group'], ['literal', [...enabled]]];
       map.setFilter('australia-sites-points', expression);
       map.setFilter('australia-sites-labels', expression);
-      popup?.remove();
+      closeDrawer(false, true);
       const visible = data.features.filter(f => enabled.has(f.properties.display_group));
       select.replaceChildren(new Option('Choose a site…', ''));
       for (const feature of [...visible].sort((a, b) => a.properties.map_label.localeCompare(b.properties.map_label))) {
