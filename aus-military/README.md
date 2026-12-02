@@ -38,21 +38,20 @@ each details drawer. A US-system facility does not imply US ownership of an enti
 Australian base, and visiting forces, future plans and industry are not shown
 as jointly commanded bases. The JGGRS operational caveat is retained.
 
-All groups start enabled. Use the legend checkboxes to filter, or the site
-selector to access individual locations that overlap at the current scale.
-Defence cooperation is the default view and fits the mainland and Tasmania; choose Cocos airfield in
-the selector to inspect that outlying context point. Site points, labels and
+All groups start enabled. Use the legend checkboxes to filter and click a marker
+for details. Zoom in to distinguish nearby sites; the map supports zoom up to 14.
+Defence cooperation is the default view and fits the mainland and Tasmania;
+pan west to inspect the outlying Cocos airfield context point. Site points, labels and
 the inventory panel appear only in the Defence cooperation view. Two-ocean geography
 hides them and closes the site drawer; category filters
 are retained when returning to Australia.
 Markers, outlines and labels fade in together over 650 ms when entering the
 Australia view. Clicking a point eases the camera to its centre over 800 ms
-without changing zoom; the site selector also eases to the selected site,
-using its closer inspection zoom. Reduced-motion preferences skip animation.
+without changing zoom. Reduced-motion preferences skip animation.
 The legend sits at bottom left. Site details slide in from the right on desktop
 and from the bottom on mobile, with independently scrolling content. The camera
 centres the selected site in the remaining map area. Close with the × button or
-Escape; keyboard focus returns to the selector or map.
+Escape; keyboard focus returns to the map.
 
 A static, one-page Mapbox GL JS app. No build step is required.
 

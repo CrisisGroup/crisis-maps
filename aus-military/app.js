@@ -54,7 +54,7 @@
       maxBounds: config.maxBounds,
       ...camera('australia'),
       minZoom: 0,
-      maxZoom: 7,
+      maxZoom: 14,
       maxPitch: 65,
       attributionControl: false
     });

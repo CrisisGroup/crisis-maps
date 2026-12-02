@@ -30,7 +30,6 @@ window.initAustraliaSites = async function (map, getActiveView) {
   };
   const panel = document.getElementById('sites-panel');
   const filters = document.getElementById('site-filters');
-  const select = document.getElementById('site-select');
   const message = document.getElementById('sites-message');
   panel.open = window.innerWidth > 900;
   const enabled = new Set(Object.keys(groups));
@@ -40,11 +39,10 @@ window.initAustraliaSites = async function (map, getActiveView) {
   const drawerClose = document.getElementById('site-drawer-close');
   const main = document.querySelector('main');
   let selectedSite;
-  let returnFocus;
   function drawerPadding() {
     return window.innerWidth <= 900
       ? { top: 130, bottom: drawer.offsetHeight, left: 0, right: 0 }
-      : { top: 0, bottom: 0, left: 0, right: drawer.offsetWidth };
+      : { top: 0, bottom: 0, left: panel.open ? panel.offsetLeft + panel.offsetWidth + 16 : 0, right: drawer.offsetWidth };
   }
   function closeDrawer(restoreFocus = false, resetCamera = false) {
     const wasOpen = drawer.classList.contains('is-open');
@@ -54,9 +52,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
     drawer.setAttribute('aria-hidden', 'true');
     drawer.inert = true;
     if (restoreFocus && wasOpen) {
-      if (returnFocus === select && !panel.hidden) panel.open = true;
-      const target = returnFocus?.isConnected && !returnFocus.closest('[hidden]') ? returnFocus : map.getCanvas();
-      target.focus({ preventScroll: true });
+      map.getCanvas().focus({ preventScroll: true });
     }
     if (resetCamera && wasOpen) map.easeTo({ padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: reducedMotion.matches ? 0 : 250 });
   }
@@ -150,7 +146,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
       }
     });
 
-    function showSite(feature, zoomToSite) {
+    function showSite(feature) {
       if (getActiveView() !== 'australia') return;
       const p = feature.properties;
       const content = element('article', '', 'site-details');
@@ -176,7 +172,6 @@ window.initAustraliaSites = async function (map, getActiveView) {
         links.append(link);
       }
       content.append(links);
-      returnFocus = zoomToSite ? select : map.getCanvas();
       selectedSite = feature;
       drawerContent.replaceChildren(content);
       drawerContent.scrollTop = 0;
@@ -187,12 +182,10 @@ window.initAustraliaSites = async function (map, getActiveView) {
       if (window.innerWidth <= 900) panel.open = false;
       map.easeTo({
         center: feature.geometry.coordinates,
-        ...(zoomToSite ? { zoom: 6.5, pitch: 0, bearing: 0 } : {}),
         padding: drawerPadding(),
         duration: reducedMotion.matches ? 0 : 800
       });
       drawerClose.focus({ preventScroll: true });
-      select.value = p.id;
     }
 
     function updateFilters() {
@@ -201,12 +194,8 @@ window.initAustraliaSites = async function (map, getActiveView) {
       map.setFilter('australia-sites-labels', expression);
       closeDrawer(false, true);
       const visible = data.features.filter(f => enabled.has(f.properties.display_group));
-      select.replaceChildren(new Option('Choose a site…', ''));
-      for (const feature of [...visible].sort((a, b) => a.properties.map_label.localeCompare(b.properties.map_label))) {
-        select.add(new Option(`${feature.properties.map_label} (${feature.properties.state})`, feature.properties.id));
-      }
       message.textContent = visible.length
-        ? 'Select a marker or choose a site for details and sources.'
+        ? 'Select a marker for details and sources. Zoom in to distinguish nearby sites.'
         : 'No categories selected. Select a category to show sites.';
     }
     for (const [key, group] of Object.entries(groups)) {
@@ -226,20 +215,14 @@ window.initAustraliaSites = async function (map, getActiveView) {
     }
     updateFilters();
     syncView();
-    select.disabled = false;
-    select.addEventListener('change', () => {
-      const feature = data.features.find(f => f.properties.id === select.value);
-      if (feature) showSite(feature, true);
-    });
     map.on('click', 'australia-sites-points', event => {
       const feature = data.features.find(f => f.properties.id === event.features[0].properties.id);
-      if (feature) showSite(feature, false);
+      if (feature) showSite(feature);
     });
     map.on('mouseenter', 'australia-sites-points', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'australia-sites-points', () => { map.getCanvas().style.cursor = ''; });
   } catch (error) {
     console.error(error);
-    select.replaceChildren(new Option('Site inventory unavailable', ''));
     message.textContent = 'The site inventory could not load. Reload the page to try again.';
   }
 };

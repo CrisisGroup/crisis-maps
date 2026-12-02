@@ -1,5 +1,5 @@
 /* Client typography and interface treatments adapted from ../rok-bases/style.css. */
-:root { --title-inset: 32px; font-family: gill-sans-nova, sans-serif; color: #fff; background: #07141e; }
+:root { --title-inset: 32px; --map-ui-width: min(560px, calc(100vw - var(--title-inset) - var(--title-inset))); font-family: gill-sans-nova, sans-serif; color: #fff; background: #07141e; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; padding: 0; overflow: hidden; }
 main, #map { position: absolute; inset: 0; }
@@ -8,9 +8,9 @@ main { overflow: hidden; height: 100svh; }
 .intro { position: absolute; left: var(--title-inset); top: var(--title-inset); width: 30%; min-width: 330px; pointer-events: none; text-shadow: 0 2px 12px #07141e; }
 .eyebrow { font-size: 14px; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 12px; }
 h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700; line-height: 1.08; margin: 0 0 5px; color: #fff; }
-.description { max-width: 300px; font-size: 18px; line-height: 1.5; margin: 18px 0; }
+.description { max-width: 540px; font-size: 18px; line-height: 1.5; margin: 18px 0; }
 .rule { display: block; width: 35px; height: 1px; background: #fff; margin: 20px 0 16px; }
-.hint { font-size: 14px; line-height: 1.5; }
+.hint { width: var(--map-ui-width); max-width: var(--map-ui-width); white-space: nowrap; font-size: 14px; line-height: 1.5; }
 .views { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 25px; pointer-events: auto; }
 .views button { font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: .5px; cursor: pointer; color: #fff; background: #000; border: 1.5px solid #fff; border-radius: 4px; padding: 6px 12px; min-height: 44px; transition: background-color .2s ease, color .2s ease; }
 .views button:hover, .views button[aria-pressed="true"] { background: #fff; color: #000; }
@@ -41,7 +41,7 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
 }
 
 /* Inventory legend follows the translucent white panels in rok-bases. */
-.sites-panel { position: absolute; left: calc(var(--title-inset) - 14px); bottom: 55px; width: 310px; max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
+.sites-panel { position: absolute; left: calc(var(--title-inset) - 14px); bottom: 55px; width: var(--map-ui-width); max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
 .sites-panel summary { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
 .sites-panel summary::-webkit-details-marker { display: none; }
 .sites-panel summary::after { content: '+'; }
@@ -51,8 +51,6 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
 .site-filter { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; line-height: 1.25; }
 .site-filter input { accent-color: #173f49; flex: 0 0 auto; }
 .site-swatch { width: 12px; height: 12px; border: 1px solid #173f49; border-radius: 50%; flex: 0 0 auto; }
-.site-select-label { display: block; margin-top: 14px; font-weight: 600; }
-#site-select { width: 100%; min-height: 44px; margin: 6px 0 12px; font: inherit; color: #222; background: #fff; }
 .site-data-note, #sites-message { font-size: 12px; }
 .sites-panel a, .site-details a { color: #145465; text-decoration: underline; }
 .sites-panel :focus-visible { outline: 2px solid #173f49; outline-offset: 2px; }
@@ -79,7 +77,7 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
 @media (max-width: 900px) {
   .ocean-note { left: calc(var(--title-inset) - 14px); right: 14px; bottom: 65px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
   .ocean-note h2 { font-size: 17px; }
-  .sites-panel { left: calc(var(--title-inset) - 14px); right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
+  .sites-panel { bottom: 65px; max-height: 45svh; }
   .site-drawer { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; height: 52svh; max-height: 560px; border-radius: 16px 16px 0 0; transform: translateY(105%); box-shadow: 0 -4px 24px #0005; }
   .site-drawer.is-open { transform: translateY(0); }
   .site-drawer-bar { padding: 8px 16px; }
