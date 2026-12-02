@@ -1,19 +1,19 @@
 /* Client typography and interface treatments adapted from ../rok-bases/style.css. */
-:root { font-family: gill-sans-nova, sans-serif; color: #fff; background: #07141e; }
+:root { --title-inset: 32px; font-family: gill-sans-nova, sans-serif; color: #fff; background: #07141e; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; padding: 0; overflow: hidden; }
 main, #map { position: absolute; inset: 0; }
 main { overflow: hidden; height: 100svh; }
 #map { background: #07141e; }
-.intro { position: absolute; left: 5%; top: 3%; width: 30%; min-width: 330px; padding: 10px; pointer-events: none; text-shadow: 0 2px 12px #07141e; }
+.intro { position: absolute; left: var(--title-inset); top: var(--title-inset); width: 30%; min-width: 330px; pointer-events: none; text-shadow: 0 2px 12px #07141e; }
 .eyebrow { font-size: 14px; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 12px; }
-h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08; margin: 0 0 5px; color: #fff; }
-.description { font-size: 18px; line-height: 1.5; margin: 18px 0; }
+h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700; line-height: 1.08; margin: 0 0 5px; color: #fff; }
+.description { max-width: 300px; font-size: 18px; line-height: 1.5; margin: 18px 0; }
 .rule { display: block; width: 35px; height: 1px; background: #fff; margin: 20px 0 16px; }
 .hint { font-size: 14px; line-height: 1.5; }
 .views { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 25px; pointer-events: auto; }
 .views button { font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: .5px; cursor: pointer; color: #fff; background: #000; border: 1.5px solid #fff; border-radius: 4px; padding: 6px 12px; min-height: 44px; transition: background-color .2s ease, color .2s ease; }
-.views button:hover { background: #fff; color: #000; }
+.views button:hover, .views button[aria-pressed="true"] { background: #fff; color: #000; }
 .views button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .views button:disabled { cursor: wait; opacity: .6; }
 .status { position: absolute; right: 58px; top: 12px; max-width: 320px; margin: 0; font-size: 16px; line-height: 1.5; padding: 10px 15px; color: #333; background: rgba(255, 255, 255, .9); box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
@@ -22,14 +22,15 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 .mapboxgl-ctrl-attrib-inner { font-family: gill-sans-nova, sans-serif; font-size: 14px; }
 .mapboxgl-ctrl-top-right { top: 10px; right: 8px; }
 @media (max-width: 1024px) {
-  .intro { left: 2.5%; top: 2%; width: 50%; min-width: 0; }
+  .intro { width: 50%; min-width: 0; }
   h1 { font-size: 36px; }
 }
 @media (max-width: 600px) {
-  .intro { left: 4.5%; top: 2%; width: 75%; padding: 6px; }
+  :root { --title-inset: 24px; }
+  .intro { width: 75%; }
   .eyebrow { font-size: 11px; margin-bottom: 10px; }
-  h1 { font-size: 32px; }
-  .description { font-size: 16px; margin: 12px 0; }
+  h1 { font-size: 28px; }
+  .description { max-width: 260px; font-size: 16px; margin: 12px 0; }
   .hint, .rule { display: none; }
   .views { gap: 7px; margin-top: 18px; }
   .views button { font-size: 14px; }
@@ -40,8 +41,11 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 }
 
 /* Inventory legend follows the translucent white panels in rok-bases. */
-.sites-panel { position: absolute; left: 20px; bottom: 55px; width: 310px; max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
-.sites-panel summary { padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
+.sites-panel { position: absolute; left: calc(var(--title-inset) - 14px); bottom: 55px; width: 310px; max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
+.sites-panel summary { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
+.sites-panel summary::-webkit-details-marker { display: none; }
+.sites-panel summary::after { content: '+'; }
+.sites-panel[open] summary::after { content: '−'; }
 .sites-panel-body { padding: 0 14px 14px; }
 .sites-panel p { margin: 0 0 12px; line-height: 1.35; }
 .site-filter { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; line-height: 1.25; }
@@ -68,14 +72,14 @@ h1 { font-family: inherit; font-size: 48px; font-weight: 700; line-height: 1.08;
 .site-details dd { margin: 0; }
 .site-notes { border-top: 1px solid #ccc; padding-top: 10px; }
 .site-sources { display: flex; gap: 14px; }
-.ocean-note { position: absolute; right: 20px; bottom: 55px; width: 310px; padding: 14px; color: #222; background: rgba(255,255,255,.94); font-size: 14px; box-shadow: 0 2px 4px #0004; }
+.ocean-note { position: absolute; left: calc(var(--title-inset) - 14px); bottom: 55px; width: 310px; padding: 14px; color: #222; background: rgba(255,255,255,.94); font-size: 14px; box-shadow: 0 2px 4px #0004; }
 .ocean-note h2 { margin: 0 0 10px; font-size: 21px; }
 .ocean-note p { margin: 10px 0; line-height: 1.4; }
 .ocean-note a { color: #145465; }
 @media (max-width: 900px) {
-  .ocean-note { left: 14px; right: 14px; bottom: 55px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
+  .ocean-note { left: calc(var(--title-inset) - 14px); right: 14px; bottom: 65px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
   .ocean-note h2 { font-size: 17px; }
-  .sites-panel { left: 14px; right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
+  .sites-panel { left: calc(var(--title-inset) - 14px); right: 14px; bottom: 65px; width: auto; max-height: 45svh; }
   .site-drawer { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; height: 52svh; max-height: 560px; border-radius: 16px 16px 0 0; transform: translateY(105%); box-shadow: 0 -4px 24px #0005; }
   .site-drawer.is-open { transform: translateY(0); }
   .site-drawer-bar { padding: 8px 16px; }

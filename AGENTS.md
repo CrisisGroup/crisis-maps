@@ -1,5 +1,12 @@
 # Map interaction preferences
 
+## Crisis Group design guidelines
+
+- Do not use the middle-dot character (U+00B7) in UI, copy, documentation or
+  other authored content unless specifically instructed by the user. Prefer
+  natural wording, commas, colons, parentheses or line breaks.
+
+
 For all future maps in this project:
 
 - Prevent plain mouse-wheel scrolling from zooming the map. Require Ctrl +

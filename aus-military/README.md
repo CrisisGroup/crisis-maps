@@ -1,8 +1,13 @@
-# Australia’s maritime linkages
+# Australia’s Evolving Strategic Personality
+
+UI titles and legend wording follow the supplied companion draft,
+`Australia report CTSP28 Nov_LTH.docx`, particularly its military modernisation,
+Force Posture Initiative and AUKUS sections. Display wording is adapted for the
+map; the source inventories and their operating classifications are unchanged.
 
 ## Two-ocean focal points
 
-The separate **Two-ocean focus** view shows Fleet Base West and Fleet Base East
+The separate **Two-ocean geography** view shows Fleet Base West and Fleet Base East
 at the exact coordinates supplied in `data/two_ocean_focal_points.csv`.
 `data/ocean-focal-points.geojson` preserves the source metadata. `oceans.js`
 draws two tapered curved arrows from those anchors into the Indian and Pacific
@@ -35,10 +40,10 @@ as jointly commanded bases. The JGGRS operational caveat is retained.
 
 All groups start enabled. Use the legend checkboxes to filter, or the site
 selector to access individual locations that overlap at the current scale.
-Australia close-up fits the mainland and Tasmania; choose Cocos airfield in
+Defence cooperation is the default view and fits the mainland and Tasmania; choose Cocos airfield in
 the selector to inspect that outlying context point. Site points, labels and
-the inventory panel appear only in the Australia close-up view. Reset View
-and Two-ocean focus hide them and close the site drawer; category filters
+the inventory panel appear only in the Defence cooperation view. Two-ocean geography
+hides them and closes the site drawer; category filters
 are retained when returning to Australia.
 Markers, outlines and labels fade in together over 650 ms when entering the
 Australia view. Clicking a point eases the camera to its centre over 800 ms
@@ -85,11 +90,10 @@ when the page is opened through `file://`, leaving the map stuck loading or
 reporting `Refused to cross-origin redirects of the top-level worker script.`
 An internet connection is required for Mapbox's JavaScript, styles and tiles.
 
-`config.js` contains the public Mapbox token, basemap and three camera presets.
-The opening camera uses globe projection, a 30° pitch and a −28° bearing
-(northwest), centered at 135°E, 8°S with a desktop zoom of 2.8. It focuses on
-Australia and Asia. The three views are Reset View, Australia close-up and
-Two-ocean focus.
+`config.js` contains the public Mapbox token, basemap and two camera presets.
+The default Defence cooperation view uses globe projection, a 25° pitch and a −15° bearing,
+with zoom fitted to Australia and the available screen space. The only view
+options are Defence cooperation and Two-ocean geography; the selected button is highlighted.
 Navigation is constrained by `maxBounds` from 65°E to 250°E (110°W), and
 55°S to 65°N. The unwrapped eastern longitude keeps the bounds continuous
 across the Pacific antimeridian. Mapbox may adjust zoom to respect these bounds.

@@ -36,7 +36,14 @@
     return view;
   };
   let map;
-  let activeView = 'opening';
+  let activeView = 'australia';
+  const showAustralia = (duration) => map.fitBounds([[112, -44], [154, -10]], {
+    bearing: config.views.australia.bearing, pitch: config.views.australia.pitch,
+    padding: window.innerWidth > 900
+      ? { top: 70, bottom: 80, left: 350, right: 70 }
+      : { top: 235, bottom: 110, left: 35, right: 35 },
+    maxZoom: config.views.australia.zoom, duration
+  });
   try {
     mapboxgl.accessToken = config.accessToken;
     map = new mapboxgl.Map({
@@ -45,14 +52,14 @@
       projection: 'globe',
       cooperativeGestures: true,
       maxBounds: config.maxBounds,
-      ...camera('opening'),
+      ...camera('australia'),
       minZoom: 0,
       maxZoom: 7,
       maxPitch: 65,
       attributionControl: false
     });
-    // Padding is a camera option; apply it explicitly to the opening view too.
-    map.jumpTo(camera('opening'));
+    // Start with the same regional framing used by the Bases button.
+    showAustralia(0);
   } catch (error) {
     showStatus('The globe could not start. Check WebGL support and reload the page.');
     console.error(error);
@@ -96,15 +103,10 @@
   });
   buttons.forEach((button) => button.addEventListener('click', () => {
     activeView = button.dataset.view;
+    buttons.forEach(viewButton => viewButton.setAttribute('aria-pressed', String(viewButton === button)));
     map.fire('viewchange', { view: activeView });
     if (button.dataset.view === 'australia') {
-      map.fitBounds([[112, -44], [154, -10]], {
-        bearing: -15, pitch: 25,
-        padding: window.innerWidth > 900
-          ? { top: 70, bottom: 80, left: 350, right: 70 }
-          : { top: 285, bottom: 110, left: 35, right: 35 },
-        maxZoom: 4.5, duration: reducedMotion.matches ? 0 : 1800
-      });
+      showAustralia(reducedMotion.matches ? 0 : 1800);
       return;
     }
     map.flyTo({ ...camera(button.dataset.view), duration: reducedMotion.matches ? 0 : 1800 });

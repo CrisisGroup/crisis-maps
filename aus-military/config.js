@@ -8,7 +8,6 @@ window.MAP_CONFIG = {
   maxBounds: [[65, -55], [250, 65]],
   views: {
     oceans: { center: [133, -16], zoom: 2.5, bearing: 0, pitch: 25 },
-    opening: { center: [135, -8], zoom: 2.8, bearing: -28, pitch: 30 },
-    australia: { center: [134, -25], zoom: 4.5, bearing: -28, pitch: 42 }
+    australia: { center: [134, -25], zoom: 4.5, bearing: -15, pitch: 25 }
   }
 };

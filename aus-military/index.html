@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Australia's maritime geography across the Indo-Pacific on an interactive globe.">
-  <title>Australia’s maritime linkages</title>
+  <meta name="description" content="Explore Australia's evolving strategic personality through its defence cooperation with the U.S., military modernisation and position at the juncture of the Pacific and Indian Oceans.">
+  <title>Australia’s Evolving Strategic Personality | International Crisis Group</title>
   <link rel="icon" href="data:,">
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/tiz6shb.css">
@@ -20,20 +20,19 @@
     <div id="map" role="region" aria-label="Interactive globe showing Australia and the Indo-Pacific"></div>
     <header class="intro">
       <p class="eyebrow">Asia’s military modernisation</p>
-      <h1>Australia’s<br>maritime linkages</h1>
-      <p class="description">An island continent.<br>A connected Indo-Pacific.</p>
+      <h1>Australia’s Evolving<br>Strategic Personality</h1>
+      <p class="description">Australia is pivoting away from relying on the U.S. for security guarantees and investing more in its own capacities.</p>
       <span class="rule" aria-hidden="true"></span>
-      <p class="hint">Drag to explore · <span id="zoom-hint">Ctrl / Cmd + scroll to zoom</span><br>Right-drag to tilt and rotate</p>
+      <p class="hint">Drag to explore<br><span id="zoom-hint">Ctrl / Cmd + scroll to zoom</span><br>Right-drag to tilt and rotate</p>
     <nav class="views" aria-label="Map views">
-      <button type="button" data-view="opening">Reset View</button>
-      <button type="button" data-view="australia">Australia close-up</button>
-      <button type="button" data-view="oceans">Two-ocean focus</button>
+      <button type="button" data-view="australia" aria-pressed="true">Defence cooperation</button>
+      <button type="button" data-view="oceans" aria-pressed="false">Two-ocean geography</button>
     </nav>
     </header>
     <details class="sites-panel" id="sites-panel" hidden>
-      <summary>Australia · US-linked sites</summary>
+      <summary>LEGEND</summary>
       <div class="sites-panel-body">
-        <p>US and joint facilities, Australian host sites and related infrastructure.</p>
+        <p>Joint facilities, force posture and the defence industrial base underpin Australia’s military modernisation.</p>
         <div id="site-filters" role="group" aria-label="Site categories"></div>
         <label class="site-select-label" for="site-select">Find a site (including overlapping locations)</label>
         <select id="site-select" disabled><option value="">Loading sites…</option></select>
@@ -42,12 +41,13 @@
         <a href="data/australia_us_aukus_sites.csv" download>Download source inventory (CSV)</a>
       </div>
     </details>
-    <aside id="ocean-note" class="ocean-note" hidden aria-label="Two-ocean basing concept">
-      <h2>Two oceans, two fleet hubs</h2>
-      <p><strong>Fleet Base West</strong> → Indian Ocean<br><strong>Fleet Base East</strong> → Pacific Ocean</p>
+    <aside id="ocean-note" class="ocean-note" hidden aria-label="Australia at the juncture of two oceans">
+      <h2>At the juncture of two oceans</h2>
+      <p>Australia’s position between the Pacific and Indian Oceans gives its naval infrastructure strategic importance for the U.S. alliance and AUKUS.</p>
+      <p><strong>HMAS Stirling / Fleet Base West</strong> → Indian Ocean<br><strong>Fleet Base East</strong> → Pacific Ocean</p>
       <p id="ocean-message" role="status">Loading focal points…</p>
-      <p>Existing Australian fleet hubs. This does not imply US basing or a selected future east-coast submarine base.</p>
-      <a href="https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east" target="_blank" rel="noopener noreferrer">Australian Navy · Two-Ocean Basing Plan</a>
+      <p>Existing Australian fleet hubs. This does not imply U.S. basing or a selected future east-coast submarine base.</p>
+      <a href="https://www.navy.gov.au/about-navy/bases-and-locations/fleet-base-east" target="_blank" rel="noopener noreferrer">Australian Navy: Two-Ocean Basing Plan</a>
     </aside>
     <section id="site-drawer" class="site-drawer" role="dialog" aria-modal="false" aria-labelledby="site-drawer-title" aria-hidden="true" inert>
       <div class="site-drawer-bar">

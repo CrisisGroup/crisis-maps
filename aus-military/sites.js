@@ -2,25 +2,25 @@
 window.initAustraliaSites = async function (map, getActiveView) {
   // Saturated fills and light outlines from rok-bases, extended with its UI palette.
   const groups = {
-    joint: { label: 'Joint Australian–US facilities', color: '#921a1c', stroke: '#d48283' },
-    us_system: { label: 'US-system facilities', color: '#008bcc', stroke: '#93d3f1' },
-    us_support: { label: 'US-contracted support', color: '#165c7d', stroke: '#86a8b9' },
-    australian: { label: 'Australian sites · US access / collaboration', color: '#d15b28', stroke: '#f89642' },
-    training: { label: 'Australian training areas · US access', color: '#007367', stroke: '#86a8b9' },
-    industry: { label: 'AUKUS industry · Australian sites', color: '#473729', stroke: '#b8b3ad' },
-    context: { label: 'Partner context · US basing unconfirmed', color: '#484f4f', stroke: '#bdbdbd' }
+    joint: { label: 'Joint Australian–U.S. facilities', color: '#921a1c', stroke: '#d48283' },
+    us_system: { label: 'U.S. military systems facilities', color: '#008bcc', stroke: '#93d3f1' },
+    us_support: { label: 'U.S. logistics support (contracted)', color: '#165c7d', stroke: '#86a8b9' },
+    australian: { label: 'Australian facilities: U.S. access and cooperation', color: '#d15b28', stroke: '#f89642' },
+    training: { label: 'Australian training areas with U.S. access', color: '#007367', stroke: '#86a8b9' },
+    industry: { label: 'AUKUS shipbuilding and maintenance', color: '#473729', stroke: '#b8b3ad' },
+    context: { label: 'Partner access (U.S. basing unconfirmed)', color: '#484f4f', stroke: '#bdbdbd' }
   };
   const categories = {
-    joint_facility: ['joint', 'Joint Australian–US facility'],
-    us_system_facility: ['us_system', 'US-system facility; joint operation not established'],
-    us_contracted_support: ['us_support', 'Commercial support under US contract'],
-    australian_collaborative: ['australian', 'Australian facility with US collaboration'],
-    australian_hosting_us: ['australian', 'Australian facility hosting US forces or support'],
-    australian_access_planning: ['australian', 'Australian base; US access / upgrade planning'],
-    australian_port_access: ['australian', 'Australian naval facility; US port access'],
-    australian_training_access: ['training', 'Australian training area with US access'],
-    aukus_industrial: ['industry', 'Australian AUKUS industrial site; not a US base'],
-    australian_partner_context: ['context', 'Australian partner-access context; US basing unconfirmed']
+    joint_facility: ['joint', 'Joint Australian–U.S. facility'],
+    us_system_facility: ['us_system', 'U.S.-system facility; joint operation not established'],
+    us_contracted_support: ['us_support', 'Commercial support under U.S. contract'],
+    australian_collaborative: ['australian', 'Australian facility with U.S. collaboration'],
+    australian_hosting_us: ['australian', 'Australian facility hosting U.S. forces or support'],
+    australian_access_planning: ['australian', 'Australian base; U.S. access / upgrade planning'],
+    australian_port_access: ['australian', 'Australian naval facility; U.S. port access'],
+    australian_training_access: ['training', 'Australian training area with U.S. access'],
+    aukus_industrial: ['industry', 'Australian AUKUS industrial site; not a U.S. base'],
+    australian_partner_context: ['context', 'Australian partner-access context; U.S. basing unconfirmed']
   };
   const jointStatus = {
     yes_official: 'Officially joint',
@@ -158,11 +158,11 @@ window.initAustraliaSites = async function (map, getActiveView) {
       const title = element('h2', p.name);
       title.id = 'site-drawer-title';
       content.append(title);
-      content.append(element('p', `${p.state} · ${humanize(p.facility_type)}`));
+      content.append(element('p', `${p.state}: ${humanize(p.facility_type)}`));
       const fields = document.createElement('dl');
       for (const [label, value] of [
         ['Joint operation', jointStatus[p.joint_operation_status]],
-        ['Status at review', humanize(p.status)], ['US role', p.us_role],
+        ['Status at review', humanize(p.status)], ['U.S. role', p.us_role],
         ['AUKUS relationship', p.aukus_link === 'direct' ? 'Direct' : 'Broader alliance'],
         ['Location precision', humanize(p.coordinate_method)], ['Reviewed', p.reviewed_on]
       ]) fields.append(element('dt', label), element('dd', value));
@@ -203,7 +203,7 @@ window.initAustraliaSites = async function (map, getActiveView) {
       const visible = data.features.filter(f => enabled.has(f.properties.display_group));
       select.replaceChildren(new Option('Choose a site…', ''));
       for (const feature of [...visible].sort((a, b) => a.properties.map_label.localeCompare(b.properties.map_label))) {
-        select.add(new Option(`${feature.properties.map_label} · ${feature.properties.state}`, feature.properties.id));
+        select.add(new Option(`${feature.properties.map_label} (${feature.properties.state})`, feature.properties.id));
       }
       message.textContent = visible.length
         ? 'Select a marker or choose a site for details and sources.'

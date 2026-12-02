@@ -70,7 +70,7 @@ window.initOceanFocus = async function (map, getActiveView) {
       layout: { visibility: 'none', 'text-field': ['get', 'label'], 'text-size': 13, 'text-letter-spacing': .08, 'text-anchor': 'top', 'text-offset': [0, 1.5], 'text-max-width': 9 },
       paint: { 'text-color': '#fff', 'text-halo-color': '#173f49', 'text-halo-width': 2 }
     });
-    message.textContent = 'Sweeping arrows illustrate ocean-facing directions, not shipping routes or operational deployments.';
+    message.textContent = 'Arrows illustrate Australia’s two-ocean geography, not shipping routes or operational deployments.';
     syncView();
   } catch (error) {
     console.error(error);
