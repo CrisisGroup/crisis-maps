@@ -694,6 +694,10 @@
     }
     gT.setAttribute("text-anchor", an);
     gT.setAttribute("x", gx);
+    // Some fonts draw the last glyph slightly beyond the text anchor.
+    const bounds = gT.getBBox();
+    const overflow = bounds.x + bounds.width - (BX + BW);
+    if (overflow > 0) gT.setAttribute("x", gx - overflow);
   }
 
   let S = "uganda",
