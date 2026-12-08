@@ -1,0 +1,254 @@
+:root {
+  --ink: #1c1b19;
+  --muted: #857f72;
+  --line: #d8d4c8;
+  --body: #57534a;
+  --red: #96392e;
+  --sans: franklin-gothic-urw, "Libre Franklin", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 0 10px;
+}
+.hd {
+  padding: 0 36px 16px;
+}
+.hd h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.08;
+  font-weight: 700;
+  font-family: "PT Serif", Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hd .sub {
+  margin: 10px 0 0;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  align-items: center;
+  padding: 0 36px 14px;
+}
+.grp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lbl {
+  line-height: 1.35;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 12px;
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seg button {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  border: 0;
+  background: #fff;
+  color: var(--body);
+  padding: 8px 12px;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+}
+.seg button:last-child {
+  border-right: 0;
+}
+.seg button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: #f4f2ec;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.seg button:disabled {
+  color: #c9c5ba;
+  cursor: not-allowed;
+  background: #fff;
+}
+#chart {
+  display: block;
+  width: 100%;
+  min-width: 800px;
+  height: auto;
+}
+path.flow {
+  transition: stroke-width 0.6s ease;
+}
+path.rib {
+  transition:
+    d 0.6s ease,
+    opacity 0.3s;
+}
+.bub rect {
+  transition:
+    x 0.6s ease,
+    y 0.6s ease,
+    width 0.6s ease,
+    height 0.6s ease,
+    fill 0.3s,
+    stroke 0.15s;
+}
+.bub:hover rect {
+  stroke: #1c1b19;
+  stroke-width: 1.5;
+}
+.lab {
+  transition: transform 0.6s ease;
+}
+rect.seg {
+  transition:
+    width 0.6s ease,
+    x 0.6s ease;
+}
+.src {
+  padding: 14px 36px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.src p {
+  margin: 0;
+}
+.src .s1 {
+  font-size: 14px;
+  color: var(--body);
+}
+.src .s1 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.src .s2 {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+.src .s2 b {
+  font-weight: 500;
+  color: var(--body);
+}
+#tip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  max-width: calc(100vw - 16px);
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 9;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+#tip b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+#tip table {
+  border-collapse: collapse;
+}
+#tip td {
+  padding: 2px 0;
+  color: #c4c1b6;
+  overflow-wrap: anywhere;
+}
+#tip td + td {
+  padding-left: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#tip tr.cur td {
+  color: #fff;
+  font-weight: 700;
+}
+.chart-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.chart-hint {
+  display: none;
+  margin: 0;
+  padding: 0 20px 10px;
+  font-size: 13px;
+  color: var(--body);
+}
+.seg button:focus-visible,
+.chart-viewport:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+@media (max-width: 799px) {
+  .hd {
+    padding: 0 20px 16px;
+  }
+  .hd h1 {
+    font-size: clamp(26px, 5vw, 38px);
+  }
+  .hd .sub {
+    font-size: clamp(18px, 3.4vw, 24px);
+  }
+  .controls {
+    padding: 0 20px 14px;
+  }
+  .grp {
+    gap: 10px;
+    width: 100%;
+  }
+  .seg {
+    flex-direction: column;
+    width: 100%;
+  }
+  .seg button {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .seg button:last-child {
+    border-bottom: 0;
+  }
+  .src {
+    padding: 14px 20px 0;
+  }
+  .src .s2 {
+    font-size: 13px;
+  }
+  .chart-hint {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
