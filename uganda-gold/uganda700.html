@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Uganda gold flows 2020–2024: what different sources show</title>
+    <meta
+      name="description"
+      content="Compare Uganda's gold imports and exports from 2020 to 2024 across three data sources."
+    />
+    <link rel="stylesheet" href="https://use.typekit.net/wns0nba.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=PT+Serif:ital,wght@1,700&display=swap"
+    />
+    <link rel="stylesheet" href="./uganda700.css" />
+    <script src="./uganda700.js" defer></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hd">
+        <h1>Uganda’s Gold Flow Discrepancies</h1>
+        <p class="sub">
+          Comparison of declared gold imports and exports to and from Uganda
+        </p>
+      </header>
+      <div class="controls">
+        <div class="grp">
+          <span class="lbl" id="source-label">
+            Totals for 2020–2024,
+            <br />
+            by source
+          </span>
+          <div
+            class="seg"
+            id="srcSeg"
+            role="group"
+            aria-labelledby="source-label"
+          ></div>
+        </div>
+      </div>
+      <noscript>
+        <p class="src">
+          Enable JavaScript to view the interactive gold flow chart.
+        </p>
+      </noscript>
+      <p class="chart-hint" id="chart-hint">
+        Scroll horizontally to explore the full chart.
+      </p>
+      <div
+        class="chart-viewport"
+        role="region"
+        aria-label="Gold flow chart"
+        tabindex="0"
+      >
+        <svg
+          id="chart"
+          viewBox="24 -22 652 571"
+          preserveAspectRatio="xMinYMin meet"
+          role="img"
+          aria-label="Sankey-style chart of Uganda's gold imports and exports, 2020–2024, by data source"
+        ></svg>
+      </div>
+      <div class="src">
+        <p class="s1">
+          Source: Comtrade, Uganda Bureau of Statistics, OEC, and the
+          <a
+            href="https://www.cepii.fr/cepii/en/bdd_modele/bdd_modele_item.asp?id=37"
+            target="_blank"
+            rel="noopener"
+          >
+            BACI
+          </a>
+          dataset.
+        </p>
+        <p class="s2">
+          <b>Full source methodology:</b>
+          UN Comtrade (imports and exports, as declared by Uganda and by its
+          trading partners); Uganda Bureau of Statistics (domestic production).
+          Values in US dollars. Square area is proportional to value. The scale
+          is the same in every view, so they can be compared directly. Values
+          under about $90M are drawn as an outlined square with a thin line.
+        </p>
+      </div>
+    </main>
+    <div id="tip" role="tooltip"></div>
+  </body>
+</html>

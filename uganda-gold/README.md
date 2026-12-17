@@ -12,6 +12,24 @@ repository's GitHub Pages workflow already publishes this directory. Deploy all
 three files together; web fonts load from Adobe Fonts and Google Fonts, with
 system-font fallbacks.
 
+## Compact 700px version
+
+`uganda700.html` is the compact layout, with its own `uganda700.css` and
+`uganda700.js`. Deploy those three files together. It retains the revised
+three-line DR Congo annotation, whole-number gap percentages and bottom-right
+summary bars from the supplied version.
+
+The page fills its iframe without outer margins or padding. Below 700px, the
+chart scrolls horizontally while the heading, controls and source notes fit the
+iframe width. Preview it at
+<http://127.0.0.1:8000/uganda-gold/uganda700.html> after starting the server below.
+
+For a Drupal embed, use the iframe example below with
+`src="https://crisisgroup.github.io/crisis-maps/uganda-gold/uganda700.html"`,
+`width="700"` and an initial `height="1200"`. Check the height at the article's
+actual content width. This version also works under a repository subpath and
+does not resize its parent iframe automatically.
+
 ## Local preview
 
 From the repository root:
