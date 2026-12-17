@@ -30,6 +30,11 @@ For a Drupal embed, use the iframe example below with
 actual content width. This version also works under a repository subpath and
 does not resize its parent iframe automatically.
 
+`uganda700_v2.html` shares `uganda700.css` and `uganda700.js`, with the updated
+source notes and the supplied "about $150M" cutoff wording. Deploy it alongside
+those two assets. To embed v2, use the same dimensions and change the iframe URL
+to `https://crisisgroup.github.io/crisis-maps/uganda-gold/uganda700_v2.html`.
+
 ## Local preview
 
 From the repository root:
