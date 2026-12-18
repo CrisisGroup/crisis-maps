@@ -218,6 +218,9 @@
 
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("chart");
+  const mobileSvg = document.getElementById("chart-mobile");
+  const chartViewport = document.querySelector(".chart-viewport");
+  const mobileLayout = window.matchMedia("(max-width: 699px)");
   function el(t, a, p) {
     const e = document.createElementNS(NS, t);
     for (const k in a) e.setAttribute(k, a[k]);
@@ -710,9 +713,294 @@
     });
     return { i, o, g: o - i, p: o ? ((o - i) / o) * 100 : 0 };
   }
+  function renderMobile(d, t) {
+    // Use the actual iframe container width, as the responsive ROK map does.
+    // A portrait composition keeps labels readable without an oversized canvas.
+    const width = Math.round(chartViewport.getBoundingClientRect().width);
+    if (!width) return;
+    const height = 670;
+    const nodeX = width - 48;
+    const nodeY = 207;
+    const importX = 154;
+    const exportY = 472;
+    const exportX = [width / 6, width / 2, (width * 5) / 6];
+    mobileSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    mobileSvg.replaceChildren();
+
+    const mobileDefs = el("defs", {}, mobileSvg);
+    mobileDefs.innerHTML = `
+      <linearGradient id="mobile-in" gradientUnits="userSpaceOnUse" x1="${importX}" x2="${nodeX}">
+        <stop stop-color="#C08A28" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#C08A28" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="mobile-dom" gradientUnits="userSpaceOnUse" x1="${importX}" x2="${nodeX}">
+        <stop stop-color="#8F8B83" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#8F8B83" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="mobile-out" gradientUnits="userSpaceOnUse" x1="0" y1="${exportY}" x2="0" y2="${nodeY}">
+        <stop stop-color="#1C1B19" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#1C1B19" stop-opacity=".1"/>
+      </linearGradient>
+      <pattern id="mobile-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="7" fill="#F6DDD8"/>
+        <path d="M0 0V7" stroke="#96392E" stroke-width="2.2"/>
+      </pattern>`;
+    const pipes = el("g", {}, mobileSvg);
+    const markers = el("g", {}, mobileSvg);
+    const text = (content, x, y, options = {}, parent = mobileSvg) => {
+      const label = el(
+        "text",
+        {
+          x,
+          y,
+          "font-family": F,
+          "font-size": 13,
+          fill: "#1C1B19",
+          ...options,
+        },
+        parent,
+      );
+      label.textContent = content;
+      return label;
+    };
+    const marker = (name, value, cx, cy, labelX, labelY, anchor = "start") => {
+      const color = colOf(name);
+      const radius = RAD(value);
+      const small = value > 0 && radius < RMIN;
+      const side = value > 0 && !small ? radius * SQ : RMIN;
+      const group = el(
+        "g",
+        {
+          class: "mobile-country",
+          "data-country": name,
+          tabindex: 0,
+          role: "button",
+          "aria-label": `${name}: ${fmt(value)}. Compare sources.`,
+        },
+        markers,
+      );
+      el(
+        "rect",
+        {
+          x: cx - side,
+          y: cy - side,
+          width: side * 2,
+          height: side * 2,
+          fill: value > 0 && !small ? color[0] : "#fff",
+          stroke: value > 0 ? (small ? color[0] : "#fff") : "#B5AFA2",
+          "stroke-width": small ? 1.8 : 1.2,
+          "stroke-dasharray": value === null ? "2 3" : "",
+        },
+        group,
+      );
+      text(
+        name,
+        labelX,
+        labelY,
+        { "font-weight": 700, fill: color[2], "text-anchor": anchor },
+        group,
+      );
+      text(
+        fmt(value),
+        labelX,
+        labelY + 16,
+        {
+          "font-size": 12,
+          "font-weight": name === "DR Congo" ? 700 : 500,
+          "font-style": value === null ? "italic" : "normal",
+          fill: color[3],
+          "text-anchor": anchor,
+        },
+        group,
+      );
+      // Include the gap between a square and its label in the touch target.
+      const bounds = group.getBBox();
+      const targetX = Math.max(0, bounds.x);
+      const hitArea = el(
+        "rect",
+        {
+          x: targetX,
+          y: bounds.y,
+          width: Math.min(width, bounds.x + bounds.width) - targetX,
+          height: bounds.height,
+          fill: "transparent",
+          "aria-hidden": "true",
+        },
+        group,
+      );
+      group.insertBefore(hitArea, group.firstChild);
+      const compare = (event) => {
+        const box = group.getBoundingClientRect();
+        showTip(
+          event.clientX || event.clientY
+            ? event
+            : {
+                clientX: box.x + box.width / 2,
+                clientY: box.y + box.height / 2,
+              },
+          name,
+        );
+      };
+      group.addEventListener("click", compare);
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          compare(event);
+        }
+      });
+      group.addEventListener("blur", hideTip);
+    };
+
+    text("INFLOW / IMPORTS", 0, 12, {
+      "font-size": 12,
+      "font-weight": 700,
+      "letter-spacing": "1.4",
+      fill: "#B07D1E",
+    });
+    IN.forEach((name, i) => {
+      const value = d[i];
+      const y = 42 + i * 30;
+      const drc = name === "DR Congo";
+      if (value > 0) {
+        el(
+          "path",
+          {
+            d: `M${importX},${y} C${nodeX - 58},${y} ${nodeX - 58},${nodeY} ${nodeX},${nodeY}`,
+            fill: "none",
+            stroke: drc
+              ? colOf(name)[0]
+              : `url(#mobile-${name === "Domestic production" ? "dom" : "in"})`,
+            "stroke-width": Math.max(drc ? 5 : 1.5, RAD(value) * 2),
+            ...(drc
+              ? { "stroke-linecap": "round", "stroke-dasharray": ".01 8" }
+              : {}),
+          },
+          pipes,
+        );
+      }
+      marker(name, value, importX, y, 0, y - 3);
+    });
+    OUT.forEach((name, i) => {
+      const value = d[IN.length + i];
+      if (value > 0) {
+        el(
+          "path",
+          {
+            d: `M${exportX[i]},${exportY} C${exportX[i]},410 ${nodeX},410 ${nodeX},${nodeY}`,
+            fill: "none",
+            stroke: "url(#mobile-out)",
+            "stroke-width": Math.max(1.5, RAD(value) * 2),
+          },
+          pipes,
+        );
+      }
+      marker(name, value, exportX[i], exportY, exportX[i], 531, "middle");
+    });
+    el(
+      "path",
+      {
+        d: UGD,
+        transform: `translate(${nodeX},${nodeY}) scale(.4) translate(-594,-400)`,
+        fill: "#1C1B19",
+        stroke: "#1C1B19",
+        "stroke-width": 2,
+        "stroke-linejoin": "round",
+      },
+      mobileSvg,
+    );
+    text("UGANDA", nodeX, nodeY + 4, {
+      "font-size": 12,
+      "font-weight": 700,
+      "text-anchor": "middle",
+      fill: "#fff",
+    });
+    const share = d[0] > 0 ? (d[0] / t.i) * 100 : 0;
+    if (d[0] > 0) {
+      [
+        (share < 0.1 ? "<0.1" : nf(share, 1)) + "%",
+        "of reported",
+        "inflow",
+      ].forEach((line, i) =>
+        text(line, width - 2, 42 + i * 15, {
+          "font-size": 12,
+          "font-weight": i ? 500 : 700,
+          "text-anchor": "end",
+          fill: "#8E2B20",
+        }),
+      );
+    }
+    // Keep the section label readable where the export paths pass behind it.
+    el(
+      "rect",
+      { x: 0, y: 402, width: 174, height: 21, fill: "#fff" },
+      mobileSvg,
+    );
+    text("OUTFLOW / EXPORTS", 0, 417, {
+      "font-size": 12,
+      "font-weight": 700,
+      "letter-spacing": "1.4",
+    });
+
+    const inflowWidth = t.o ? (Math.min(t.i, t.o) / t.o) * width : 0;
+    el(
+      "rect",
+      { x: 0, y: 590, width: inflowWidth, height: 20, fill: "#C08A28" },
+      mobileSvg,
+    );
+    el(
+      "rect",
+      {
+        x: inflowWidth,
+        y: 590.5,
+        width: width - inflowWidth,
+        height: 19,
+        fill: "url(#mobile-hatch)",
+        stroke: "#96392E",
+      },
+      mobileSvg,
+    );
+    el("rect", { x: 0, y: 616, width, height: 20, fill: "#1C1B19" }, mobileSvg);
+    const inflowLabel = text(fmtT(t.i), 0, 581, {
+      "font-size": 16,
+      "font-weight": 700,
+      fill: "#B07D1E",
+    });
+    const inflowDescription = el(
+      "tspan",
+      { dx: 6, "font-size": 12, "font-weight": 500, fill: "#57534A" },
+      inflowLabel,
+    );
+    inflowDescription.textContent = "Declared inflow";
+    text("UNEXPLAINED GAP", width, 563, {
+      "font-size": 11.5,
+      "text-anchor": "end",
+      fill: "#96392E",
+    });
+    text(fmtT(t.g) + " (" + Math.round(t.p) + "%)", width, 581, {
+      "font-size": 16,
+      "font-weight": 700,
+      "text-anchor": "end",
+      fill: "#96392E",
+    });
+    text("Declared outflow " + fmtT(t.o), width, 655, {
+      "font-size": 13,
+      "font-weight": 700,
+      "text-anchor": "end",
+    });
+    for (const label of mobileSvg.querySelectorAll("text")) {
+      const box = label.getBBox();
+      const shift = box.x < 0 ? -box.x : Math.min(0, width - box.x - box.width);
+      if (shift) label.setAttribute("transform", `translate(${shift},0)`);
+    }
+  }
   function render() {
     const d = get(S, Y),
       t = totals(d);
+    if (mobileLayout.matches) {
+      renderMobile(d, t);
+      srcBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === S));
+      return;
+    }
     // export labels share one left edge, just past the biggest export circle in this view
     const outR = Math.max(
       ...OUT.map((n, k) => {
@@ -841,10 +1129,22 @@
       render();
     },
   );
-  document
-    .querySelector(".chart-viewport")
-    .addEventListener("scroll", hideTip, { passive: true });
   window.addEventListener("resize", hideTip);
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideTip();
+  });
+  mobileSvg.addEventListener("click", (event) => {
+    if (!event.target.closest(".mobile-country")) hideTip();
+  });
+  let chartWidth = chartViewport.clientWidth;
+  new ResizeObserver(() => {
+    const nextWidth = chartViewport.clientWidth;
+    if (nextWidth !== chartWidth) {
+      chartWidth = nextWidth;
+      hideTip();
+      render();
+    }
+  }).observe(chartViewport);
   render();
   // re-measure once the web font has loaded, so labels are placed with the real text widths
   try {

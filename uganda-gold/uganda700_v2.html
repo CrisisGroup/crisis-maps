@@ -14,8 +14,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=PT+Serif:ital,wght@1,700&display=swap"
     />
-    <link rel="stylesheet" href="./uganda700.css" />
-    <script src="./uganda700.js" defer></script>
+    <link rel="stylesheet" href="./uganda700.css?v=20261218-portrait" />
+    <script src="./uganda700.js?v=20261218-portrait" defer></script>
   </head>
   <body>
     <main class="wrap">
@@ -45,21 +45,18 @@
           Enable JavaScript to view the interactive gold flow chart.
         </p>
       </noscript>
-      <p class="chart-hint" id="chart-hint">
-        Scroll horizontally to explore the full chart.
-      </p>
-      <div
-        class="chart-viewport"
-        role="region"
-        aria-label="Gold flow chart"
-        tabindex="0"
-      >
+      <div class="chart-viewport" role="region" aria-label="Gold flow chart">
         <svg
           id="chart"
           viewBox="24 -22 652 571"
           preserveAspectRatio="xMinYMin meet"
           role="img"
           aria-label="Sankey-style chart of Uganda's gold imports and exports, 2020–2024, by data source"
+        ></svg>
+        <svg
+          id="chart-mobile"
+          role="group"
+          aria-label="Uganda's gold imports and exports, 2020–2024, by data source"
         ></svg>
       </div>
       <div class="src">
