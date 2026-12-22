@@ -3,10 +3,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; padding: 0; overflow: hidden; }
 main, #map { position: absolute; inset: 0; }
-main { overflow: hidden; height: 100svh; }
+main { overflow: hidden; height: 100svh; display: flex; flex-direction: column; gap: 16px; padding-block: var(--title-inset) 55px; }
 #map { background: #07141e; }
-.intro { position: absolute; left: var(--title-inset); top: var(--title-inset); width: 30%; min-width: 330px; pointer-events: none; text-shadow: 0 2px 12px #07141e; }
-.eyebrow { font-size: 14px; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 12px; }
+.intro { position: relative; left: var(--title-inset); flex: none; width: 30%; min-width: 330px; pointer-events: none; text-shadow: 0 2px 12px #07141e; }
+.eyebrow { color: #53afaf; font-size: 14px; line-height: 1.5; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 12px; }
 h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700; line-height: 1.08; margin: 0 0 5px; color: #fff; }
 .description { max-width: 540px; font-size: 18px; line-height: 1.5; margin: 18px 0; }
 .rule { display: block; width: 35px; height: 1px; background: #fff; margin: 20px 0 16px; }
@@ -41,7 +41,7 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
 }
 
 /* Inventory legend follows the translucent white panels in rok-bases. */
-.sites-panel { position: absolute; left: calc(var(--title-inset) - 14px); bottom: 55px; width: var(--map-ui-width); max-height: min(55svh, max(160px, calc(100svh - 510px))); overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
+.sites-panel { position: relative; left: calc(var(--title-inset) - 14px); margin-top: auto; width: var(--map-ui-width); max-height: 55svh; overflow: auto; color: #222; background: rgba(255,255,255,.94); box-shadow: 0 2px 4px #0004; font-size: 14px; }
 .sites-panel summary { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 12px 14px; cursor: pointer; font-size: 17px; font-weight: 600; }
 .sites-panel summary::-webkit-details-marker { display: none; }
 .sites-panel summary::after { content: '+'; }
@@ -77,7 +77,8 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
 @media (max-width: 900px) {
   .ocean-note { left: calc(var(--title-inset) - 14px); right: 14px; bottom: 65px; width: auto; max-height: 24svh; overflow: auto; font-size: 12px; }
   .ocean-note h2 { font-size: 17px; }
-  .sites-panel { bottom: 65px; max-height: 45svh; }
+  main { padding-bottom: 65px; }
+  .sites-panel { max-height: 45svh; }
   .site-drawer { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; height: 52svh; max-height: 560px; border-radius: 16px 16px 0 0; transform: translateY(105%); box-shadow: 0 -4px 24px #0005; }
   .site-drawer.is-open { transform: translateY(0); }
   .site-drawer-bar { padding: 8px 16px; }
@@ -89,6 +90,26 @@ h1 { font-family: inherit; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700
   .drawer-open .intro h1 { font-size: 22px; }
   .drawer-open .views { margin-top: 10px; gap: 5px; }
   .drawer-open .views button { font-size: 12px; min-height: 36px; padding: 5px 8px; }
+}
+@media (max-height: 850px) and (min-width: 601px) {
+  :root { --map-ui-width: min(680px, calc(100vw - 2 * var(--title-inset))); }
+  .intro { width: min(470px, 100vw - 100px); }
+  .description { margin: 10px 0; }
+  .rule { display: none; }
+  .views { margin-top: 10px; }
+  #site-filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+}
+@media (min-width: 901px) {
+  .drawer-open .sites-panel { max-width: calc(100vw - 540px); }
+}
+@media (max-height: 550px) {
+  :root { --title-inset: 18px; }
+  main { padding-bottom: 36px; gap: 10px; }
+  .intro { width: calc(100% - 84px); }
+  .intro h1 { font-size: 22px; }
+  .intro .description, .intro .hint, .intro .rule { display: none; }
+  .views { margin-top: 8px; }
+  .views button { font-size: 13px; padding: 5px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-drawer, .site-drawer.is-open { transition: none; }
